@@ -6,11 +6,13 @@
 
   <meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
   <title>Gatherings | Taiwan Wizard's Table</title>
 
-  <link rel="stylesheet" href="gatherings.css">
+  <link rel="stylesheet"
+        href="gatherings.css?v=20261231-v1">
 
 </head>
 
@@ -18,90 +20,193 @@
 
 <div class="page">
 
+  <!-- 全站統一導覽列 -->
+
   <aside class="sidebar">
 
-    <a href="home.html">
-      <img 
-        class="logo" 
-        src="https://i.ibb.co/DDqZVRrd/A6-FD1-A22-C056-4815-A460-02-B004988-C34.png"
+    <a class="logo-link" href="home.html" aria-label="返回首頁">
+
+      <img
+        class="logo"
+        src="images/0DAB6F23-9A90-4699-BD9E-8E87BA903B29.PNG"
+        alt="Taiwan Wizard's Table"
       >
+
     </a>
 
-    <nav>
+    <nav class="navigation" aria-label="主選單">
+
       <a href="founder.html">Founder</a>
+
       <a href="members.html">Members</a>
-      <a href="gatherings.html">Gatherings</a>
+
+      <a href="gatherings.html" aria-current="page">
+        Gatherings
+      </a>
+
       <a href="common-room.html">Common Room</a>
-       <a href="tracks.html">Tracks</a>
+
+      <a href="Owlpost/Index.html">Owl Post</a>
+
+      <a href="tracks.html">Tracks</a>
+
       <a href="house-cup.html">House Cup</a>
+
       <a href="calendar.html">Calendar</a>
+
       <a href="joinus.html">Join Us</a>
+
     </nav>
 
   </aside>
+
+  <!-- 正式聚會總覽 -->
 
   <main class="content">
 
     <section class="gatherings-section">
 
       <p class="small-title">
+
         Taiwan Wizard's Table
+
       </p>
 
-      <h1>
+      <h1 class="page-title">
+
         Gatherings
+
       </h1>
 
+      <div class="ornament" aria-hidden="true">
+        <span></span>
+      </div>
+
       <p class="intro">
+
         每一次聚會，都是交誼廳被點亮的時刻。<br>
+
         這裡收藏著巫師們相遇、歡笑、遊戲與記憶的痕跡。
+
       </p>
 
       <div class="gathering-grid">
 
-             <a href="second-gathering.html" class="gathering-card second">
+        <!-- =========================
+             第二次正式聚會
+        ========================== -->
 
-          <span class="gathering-number">
-            Second Gathering
-          </span>
+        <a
+          href="second-gathering.html"
+          class="gathering-card second">
 
-          <h2>
-            The Hidden Lantern Common Room
-          </h2>
+          <div class="gathering-meta">
 
-          <p>
-            第二次相聚，交誼廳從一日的魔法，<br>
-            延伸成一場更完整的巫師旅程。
-          </p>
+            <span class="gathering-number">
 
-          <div class="date">
-            2026.10.24 — 10.25
+              Second Gathering
+
+            </span>
+
+            <div class="date">
+
+              <time datetime="2026-10-24">
+                2026.10.24
+              </time>
+
+              <span class="date-end">
+
+                — <time datetime="2026-10-25">10.25</time>
+
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="gathering-details">
+
+            <h2>
+
+              The Hidden Lantern Common Room
+
+            </h2>
+
+            <p>
+
+              第二次相聚，交誼廳從一日的魔法，<br>
+
+              延伸成一場更完整的巫師旅程。
+
+            </p>
+
+            <span class="gathering-link">
+
+              View Gathering
+
+              <span aria-hidden="true">→</span>
+
+            </span>
+
           </div>
 
         </a>
 
-        <a href="first-gathering.html" class="gathering-card first">
+        <!-- =========================
+             第一次正式聚會
+        ========================== -->
 
-          <span class="gathering-number">
-            First Gathering
-          </span>
+        <a
+          href="first-gathering.html"
+          class="gathering-card first">
 
-          <h2>
-            The First Table
-          </h2>
+          <div class="gathering-meta">
 
-          <p>
-            交誼廳第一次真正打開門，<br>
-            來自不同城市的巫師們在此相遇。
-          </p>
+            <span class="gathering-number">
 
-          <div class="date">
-            2026.03.21
+              First Gathering
+
+            </span>
+
+            <div class="date">
+
+              <time datetime="2026-03-21">
+
+                2026.03.21
+
+              </time>
+
+            </div>
+
+          </div>
+
+          <div class="gathering-details">
+
+            <h2>
+
+              The First Table
+
+            </h2>
+
+            <p>
+
+              交誼廳第一次真正打開門，<br>
+
+              來自不同城市的巫師們在此相遇。
+
+            </p>
+
+            <span class="gathering-link">
+
+              View Gathering
+
+              <span aria-hidden="true">→</span>
+
+            </span>
+
           </div>
 
         </a>
-
-   
 
       </div>
 
@@ -111,7 +216,7 @@
 
 </div>
 
- <script>
+<script>
 
 document.addEventListener("contextmenu", function(e){
 
@@ -125,7 +230,7 @@ document.addEventListener("dragstart", function(e){
 
 });
 
-</script> 
+</script>
 
 </body>
 

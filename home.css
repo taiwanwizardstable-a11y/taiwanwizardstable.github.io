@@ -2,6 +2,12 @@
 @charset "UTF-8";
 
 /* =========================
+   Google Fonts
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Noto+Serif+TC:wght@300;400;500;600&display=swap');
+
+/* =========================
    全站色彩與字型
 ========================= */
 
@@ -34,31 +40,39 @@
 }
 
 * {
+
   box-sizing: border-box;
+
 }
 
 html {
+
   min-height: 100%;
+
   background: #080807;
+
 }
 
 body {
 
   position: relative;
+
   isolation: isolate;
 
   margin: 0;
+
   min-height: 100vh;
 
   background: transparent;
 
   color: var(--text);
+
   font-family: var(--chinese);
 
 }
 
 /* =========================
-   全站固定壁紙
+   全站固定藝術壁紙
 ========================= */
 
 body::before {
@@ -66,6 +80,7 @@ body::before {
   content: "";
 
   position: fixed;
+
   inset: 0;
 
   z-index: -1;
@@ -82,13 +97,15 @@ body::before {
     url("images/All/IMG_1607.png");
 
   background-size: cover;
+
   background-position: center;
+
   background-repeat: no-repeat;
 
 }
 
 /* =========================
-   網頁整體結構
+   整體網頁結構
 ========================= */
 
 .page {
@@ -98,7 +115,9 @@ body::before {
   display: grid;
 
   grid-template-columns:
+
     var(--sidebar-width)
+
     minmax(0, 1fr);
 
   align-items: start;
@@ -108,6 +127,7 @@ body::before {
 a {
 
   color: inherit;
+
   text-decoration: none;
 
 }
@@ -131,12 +151,15 @@ a:focus-visible {
   top: 0;
 
   min-height: 100vh;
+
   max-height: 100vh;
 
   overflow-y: auto;
 
   display: flex;
+
   flex-direction: column;
+
   align-items: stretch;
 
   padding: 42px 24px 30px;
@@ -150,9 +173,11 @@ a:focus-visible {
     );
 
   border-right:
+
     1px solid var(--gold-dim);
 
   box-shadow:
+
     8px 0 28px rgba(0, 0, 0, 0.20);
 
 }
@@ -164,7 +189,9 @@ a:focus-visible {
 .logo-link {
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
   width: 100%;
@@ -178,7 +205,9 @@ a:focus-visible {
   display: block;
 
   width: 145px;
+
   max-width: 100%;
+
   height: auto;
 
   object-fit: contain;
@@ -196,6 +225,7 @@ a:focus-visible {
   gap: 0;
 
   border-top:
+
     1px solid var(--gold-dim);
 
 }
@@ -205,6 +235,7 @@ a:focus-visible {
   position: relative;
 
   display: flex;
+
   align-items: center;
 
   min-height: 55px;
@@ -214,16 +245,19 @@ a:focus-visible {
   font-family: var(--english);
 
   font-size: 13px;
+
   font-weight: 400;
 
   text-transform: uppercase;
 
   letter-spacing: 1.7px;
+
   line-height: 1.5;
 
   color: var(--gold);
 
   border-bottom:
+
     1px solid var(--gold-dim);
 
   transition:
@@ -243,15 +277,19 @@ a:focus-visible {
   position: absolute;
 
   right: 9px;
+
   top: 50%;
 
   width: 5px;
+
   height: 5px;
 
   border:
+
     1px solid rgba(195, 164, 110, 0.55);
 
   transform:
+
     translateY(-50%) rotate(45deg);
 
   transition:
@@ -270,6 +308,7 @@ a:focus-visible {
   color: var(--gold-light);
 
   background:
+
     rgba(195, 164, 110, 0.09);
 
 }
@@ -320,9 +359,11 @@ a:focus-visible {
   text-align: center;
 
   background:
+
     rgba(5, 5, 5, 0.47);
 
   border:
+
     1px solid rgba(195, 164, 110, 0.24);
 
   box-shadow:
@@ -346,9 +387,11 @@ a:focus-visible {
   font-family: var(--english);
 
   font-size:
+
     clamp(22px, 3.2vw, 40px);
 
   font-weight: 400;
+
   font-variant: small-caps;
 
   letter-spacing: 0.12em;
@@ -364,7 +407,9 @@ a:focus-visible {
 .ornament {
 
   display: flex;
+
   justify-content: center;
+
   align-items: center;
 
   gap: 12px;
@@ -401,6 +446,7 @@ a:focus-visible {
 .ornament span {
 
   width: 7px;
+
   height: 7px;
 
   border: 1px solid var(--gold);
@@ -420,6 +466,7 @@ a:focus-visible {
   font-family: var(--chinese);
 
   font-size:
+
     clamp(15px, 1.7vw, 18px);
 
   font-weight: 400;
@@ -457,9 +504,11 @@ a:focus-visible {
   padding: 6px;
 
   border:
+
     1px solid rgba(195, 164, 110, 0.65);
 
   background:
+
     rgba(0, 0, 0, 0.65);
 
 }
@@ -501,6 +550,7 @@ a:focus-visible {
     border-right: 0;
 
     border-bottom:
+
       1px solid var(--gold-dim);
 
   }
@@ -520,6 +570,7 @@ a:focus-visible {
   .navigation {
 
     grid-template-columns:
+
       repeat(2, minmax(0, 1fr));
 
   }
@@ -543,6 +594,7 @@ a:focus-visible {
   .navigation a:nth-child(odd) {
 
     border-right:
+
       1px solid var(--gold-dim);
 
   }
@@ -553,7 +605,7 @@ a:focus-visible {
 
   }
 
-  /* 九個選單的最後一項置中 */
+  /* 最後一項橫跨兩欄 */
 
   .navigation a:last-child {
 
@@ -642,7 +694,7 @@ a:focus-visible {
 }
 
 /* =========================
-   減少動態效果
+   減少動態效果的設定
 ========================= */
 
 @media (prefers-reduced-motion: reduce) {

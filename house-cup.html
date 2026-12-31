@@ -1,501 +1,324 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
   <title>House Cup | Taiwan Wizard's Table</title>
 
-  <link rel="stylesheet" href="house-cup.css">
+  <link rel="stylesheet"
+        href="house-cup.css?v=20261231-v4">
 
-  <!-- =====================================
+  <!-- =========================
        四學院積分設定
        以後只需要修改這裡
-  ===================================== -->
+  ========================== -->
 
   <script>
+
     const HOUSE_SCORES = {
-      gryffindor: 3450,   // 葛來分多
-      slytherin: 8190,    // 史萊哲林
-      ravenclaw: 9890,      // 雷文克勞
-      hufflepuff: 4850,     // 赫夫帕夫
+
+      crimson: 3450, // 深紅
+
+      emerald: 8190, // 墨綠
+
+      sapphire: 9890, // 軍藍
+
+      amber: 4850 // 金黃
+
     };
+
   </script>
 
-  <style>
-
-    /* =====================================
-       原有內容上下排列
-    ===================================== */
-
-    .content {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      min-width: 0;
-    }
-
-    .content > .house-cup-section {
-      width: 100%;
-      max-width: 1100px;
-      flex: 0 0 auto;
-      box-sizing: border-box;
-    }
-
-    .content > .champions-section {
-      width: 100%;
-      max-width: 1100px;
-      flex: 0 0 auto;
-      align-self: center;
-      box-sizing: border-box;
-    }
-
-    /* =====================================
-       HALL OF CHAMPIONS
-    ===================================== */
-
-    .champions-section {
-      margin: 100px auto 90px;
-      padding: 0 20px;
-      text-align: center;
-    }
-
-    .champions-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      margin-bottom: 65px;
-    }
-
-    .champions-divider::before,
-    .champions-divider::after {
-      content: "";
-      width: 160px;
-      max-width: 28%;
-      height: 1px;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(184, 148, 92, 0.7),
-        transparent
-      );
-    }
-
-    .champions-divider span {
-      color: #b8945c;
-      font-size: 20px;
-    }
-
-    .champions-small-title {
-      font-family: "Cinzel", Georgia, serif;
-      color: #b8945c;
-      font-size: 12px;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      margin: 0 0 24px;
-    }
-
-    .champions-title {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: clamp(30px, 5vw, 54px);
-      font-weight: 400;
-      letter-spacing: 3px;
-      color: #e2cba5;
-      line-height: 1.3;
-      margin: 0;
-    }
-
-    .champions-subtitle {
-      font-family: "Noto Serif TC", serif;
-      color: #b39a74;
-      font-size: 15px;
-      letter-spacing: 5px;
-      margin: 22px 0 0;
-    }
-
-    /* =====================================
-       冠軍展示區
-    ===================================== */
-
-    .champions-gallery {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 55px;
-      margin-top: 55px;
-    }
-
-    .champion-entry {
-      width: 100%;
-      max-width: 280px;
-      margin: 0 auto;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(30px);
-      transition:
-        opacity 1.1s ease,
-        transform 1.1s ease;
-    }
-
-    .champion-entry.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .champion-plaque-wrap {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* 電腦版盾牌 220px */
-
-    .champion-plaque {
-      display: block;
-      width: 100%;
-      max-width: 220px;
-      height: auto;
-      object-fit: contain;
-      filter: drop-shadow(
-        0 14px 22px rgba(0, 0, 0, 0.6)
-      );
-      transition:
-        transform 0.6s ease,
-        filter 0.6s ease;
-    }
-
-    .champion-entry:hover .champion-plaque {
-      transform: translateY(-6px) scale(1.025);
-      filter:
-        drop-shadow(0 16px 25px rgba(0, 0, 0, 0.7))
-        drop-shadow(0 0 12px rgba(184, 148, 92, 0.2));
-    }
-
-    .champion-house-name {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 24px;
-      font-weight: 400;
-      letter-spacing: 4px;
-      color: #d8bf96;
-      margin: 25px 0 12px;
-      text-transform: uppercase;
-    }
-
-    .champion-year {
-      font-family: "Cinzel", Georgia, serif;
-      color: #a78d69;
-      font-size: 12px;
-      letter-spacing: 2px;
-      line-height: 1.9;
-      margin: 0;
-    }
-
-    .champion-ornament {
-      color: #987b51;
-      font-size: 17px;
-      margin-top: 28px;
-      opacity: 0.8;
-    }
-
-    /* =====================================
-       手機版
-    ===================================== */
-
-    @media (max-width: 768px) {
-
-      .content {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .content > .house-cup-section,
-      .content > .champions-section {
-        width: 100%;
-        max-width: 100%;
-        flex: 0 0 auto;
-      }
-
-      .champions-section {
-        margin: 75px auto 65px;
-        padding: 0 15px;
-      }
-
-      .champions-divider {
-        margin-bottom: 50px;
-      }
-
-      .champions-small-title {
-        font-size: 10px;
-        letter-spacing: 4px;
-      }
-
-      .champions-title {
-        font-size: clamp(28px, 7vw, 40px);
-        letter-spacing: 1px;
-      }
-
-      .champions-subtitle {
-        font-size: 13px;
-        letter-spacing: 3px;
-      }
-
-      .champions-gallery {
-        margin-top: 45px;
-        gap: 40px;
-      }
-
-      .champion-entry {
-        max-width: 250px;
-      }
-
-      /* 手機版盾牌 180px */
-
-      .champion-plaque {
-        max-width: 180px;
-      }
-
-      .champion-house-name {
-        font-size: 21px;
-      }
-
-      .champion-year {
-        font-size: 11px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .champion-entry {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-
-      .champion-plaque {
-        transition: none;
-      }
-    }
-
-  </style>
 </head>
 
 <body>
 
 <div class="page">
 
-  <!-- =====================================
-       左側導覽列
-  ===================================== -->
+  <!-- =========================
+       全站統一導覽列
+  ========================== -->
 
   <aside class="sidebar">
 
-    <a href="home.html">
+    <a class="logo-link" href="home.html" aria-label="返回首頁">
+
       <img
         class="logo"
-        src="https://i.ibb.co/DDqZVRrd/A6-FD1-A22-C056-4815-A460-02-B004988-C34.png"
-        alt="Taiwan Wizard's Table Logo"
+        src="images/0DAB6F23-9A90-4699-BD9E-8E87BA903B29.PNG"
+        alt="Taiwan Wizard's Table"
       >
+
     </a>
 
-    <nav>
+    <nav class="navigation" aria-label="主選單">
+
       <a href="founder.html">Founder</a>
+
       <a href="members.html">Members</a>
+
       <a href="gatherings.html">Gatherings</a>
+
       <a href="common-room.html">Common Room</a>
+
+      <a href="Owlpost/Index.html">Owl Post</a>
+
       <a href="tracks.html">Tracks</a>
-      <a href="house-cup.html">House Cup</a>
+
+      <a href="house-cup.html" aria-current="page">
+        House Cup
+      </a>
+
       <a href="calendar.html">Calendar</a>
+
       <a href="joinus.html">Join Us</a>
+
     </nav>
 
   </aside>
 
-  <!-- =====================================
-       主要內容
-  ===================================== -->
-
   <main class="content">
 
-    <!-- ===================================
-         HOUSE CUP 四學院積分
-    =================================== -->
+    <!-- =========================
+         學院積分展示櫃
+    ========================== -->
 
     <section class="house-cup-section">
 
       <p class="small-title">
+
         Taiwan Wizard's Table
+
       </p>
 
-      <h1>House Cup</h1>
+      <h1 class="page-title">
+
+        House Cup
+
+      </h1>
+
+      <div class="ornament" aria-hidden="true">
+        <span></span>
+      </div>
 
       <p class="house-cup-intro">
+
         所有參與、協助、創造與陪伴，都會化成展示櫃裡閃爍的魔法寶石
+
       </p>
 
       <div class="house-cup-case">
 
-        <!-- =================================
-             GRYFFINDOR 葛來分多
-        ================================= -->
+        <!-- =========================
+             深紅寶石展示櫃
+        ========================== -->
 
-        <div
+        <article
           class="house-card crimson"
-          data-house="gryffindor"
-          data-score="160"
-        >
+          data-house="crimson">
 
           <div class="emblem-wrap">
+
             <img
-              class="house-emblem emblem-crimson"
+              class="house-emblem"
               src="images/2A488E51-FF27-43FB-A548-77389971DC1B.png"
-              alt="Gryffindor Emblem"
+              alt="深紅徽章"
             >
+
           </div>
 
-          <div class="gem-display">
+          <div class="gem-display" aria-hidden="true">
+
+            <div class="glass-cap"></div>
+
             <div class="gem-glass">
+
               <div class="gem-pile"></div>
+
               <div class="glass-shine"></div>
+
             </div>
+
+            <div class="glass-cap glass-base"></div>
+
           </div>
 
-          <div class="score-number">0</div>
+          <div class="score-number">3,450</div>
 
-        </div>
+          <p class="score-unit">Points</p>
 
-        <!-- =================================
-             SLYTHERIN 史萊哲林
-        ================================= -->
+        </article>
 
-        <div
+        <!-- =========================
+             墨綠寶石展示櫃
+        ========================== -->
+
+        <article
           class="house-card emerald"
-          data-house="slytherin"
-          data-score="860"
-        >
+          data-house="emerald">
 
           <div class="emblem-wrap">
+
             <img
-              class="house-emblem emblem-emerald"
+              class="house-emblem"
               src="images/FD72F689-28F6-436F-ACE7-677AD39D3E0B.png"
-              alt="Slytherin Emblem"
+              alt="墨綠徽章"
             >
+
           </div>
 
-          <div class="gem-display">
+          <div class="gem-display" aria-hidden="true">
+
+            <div class="glass-cap"></div>
+
             <div class="gem-glass">
+
               <div class="gem-pile"></div>
+
               <div class="glass-shine"></div>
+
             </div>
+
+            <div class="glass-cap glass-base"></div>
+
           </div>
 
-          <div class="score-number">0</div>
+          <div class="score-number">8,190</div>
 
-        </div>
+          <p class="score-unit">Points</p>
 
-        <!-- =================================
-             RAVENCLAW 雷文克勞
-        ================================= -->
+        </article>
 
-        <div
+        <!-- =========================
+             軍藍寶石展示櫃
+        ========================== -->
+
+        <article
           class="house-card sapphire"
-          data-house="ravenclaw"
-          data-score="0"
-        >
+          data-house="sapphire">
 
           <div class="emblem-wrap">
+
             <img
-              class="house-emblem emblem-sapphire"
+              class="house-emblem"
               src="images/IMG_0599.png"
-              alt="Ravenclaw Emblem"
+              alt="軍藍徽章"
             >
+
           </div>
 
-          <div class="gem-display">
+          <div class="gem-display" aria-hidden="true">
+
+            <div class="glass-cap"></div>
+
             <div class="gem-glass">
+
               <div class="gem-pile"></div>
+
               <div class="glass-shine"></div>
+
             </div>
+
+            <div class="glass-cap glass-base"></div>
+
           </div>
 
-          <div class="score-number">0</div>
+          <div class="score-number">9,890</div>
 
-        </div>
+          <p class="score-unit">Points</p>
 
-        <!-- =================================
-             HUFFLEPUFF 赫夫帕夫
-        ================================= -->
+        </article>
 
-        <div
+        <!-- =========================
+             金黃寶石展示櫃
+        ========================== -->
+
+        <article
           class="house-card amber"
-          data-house="hufflepuff"
-          data-score="0"
-        >
+          data-house="amber">
 
           <div class="emblem-wrap">
+
             <img
-              class="house-emblem emblem-amber"
+              class="house-emblem"
               src="images/FE8AE302-5455-4AF3-A602-7230C0FE7927.png"
-              alt="Hufflepuff Emblem"
+              alt="金黃徽章"
             >
+
           </div>
 
-          <div class="gem-display">
+          <div class="gem-display" aria-hidden="true">
+
+            <div class="glass-cap"></div>
+
             <div class="gem-glass">
+
               <div class="gem-pile"></div>
+
               <div class="glass-shine"></div>
+
             </div>
+
+            <div class="glass-cap glass-base"></div>
+
           </div>
 
-          <div class="score-number">0</div>
+          <div class="score-number">4,850</div>
 
-        </div>
+          <p class="score-unit">Points</p>
+
+        </article>
 
       </div>
+
+      <p class="score-note">
+
+        100000 分為寶石滿格基準
+
+      </p>
 
     </section>
 
-    <!-- ===================================
-         HALL OF CHAMPIONS
+    <!-- =========================
          歷屆學院冠軍
-    =================================== -->
+    ========================== -->
 
     <section
       class="champions-section"
-      aria-labelledby="champions-title"
-    >
+      aria-labelledby="champions-title">
 
-      <div class="champions-divider">
-        <span aria-hidden="true">✦</span>
-      </div>
+      <p class="small-title">
 
-      <div class="champions-heading">
+        The Legacy of TWT
 
-        <p class="champions-small-title">
-          The Legacy of TWT
-        </p>
+      </p>
 
-        <h2
-          class="champions-title"
-          id="champions-title"
-        >
-          Hall of Champions
-        </h2>
+      <h2
+        class="page-title"
+        id="champions-title">
 
-        <p class="champions-subtitle">
-          歷屆學院冠軍
-        </p>
+        Hall of Champions
 
+      </h2>
+
+      <p class="champions-subtitle">
+
+        歷屆學院冠軍
+
+      </p>
+
+      <div class="ornament" aria-hidden="true">
+        <span></span>
       </div>
 
       <div class="champions-gallery">
 
-        <!-- 第一屆冠軍：雷文克勞 -->
+        <!-- 第一屆冠軍 -->
 
         <article class="champion-entry">
 
@@ -504,26 +327,17 @@
             <img
               class="champion-plaque"
               src="images/IMG_1384.png"
-              alt="First House Cup Champion, Ravenclaw, 2025–2026"
+              alt="第一屆學院積分冠軍盾牌，2025–2026"
               loading="lazy"
             >
 
           </div>
 
-          <h3 class="champion-house-name">
-            Ravenclaw
-          </h3>
-
           <p class="champion-year">
-            First House Cup · 2025–2026
-          </p>
 
-          <div
-            class="champion-ornament"
-            aria-hidden="true"
-          >
-            ✦
-          </div>
+            First House Cup · 2025–2026
+
+          </p>
 
         </article>
 
@@ -535,99 +349,84 @@
 
 </div>
 
-<!-- =====================================
-     將分數寫入原本計分器
-===================================== -->
+<!-- =========================
+     寶石積分動畫
+========================== -->
 
-<script>
-  document.querySelectorAll(
-    ".house-card[data-house]"
-  ).forEach(function(card) {
+<script src="house-cup.js?v=20261231-v1"></script>
 
-    const house = card.dataset.house;
-
-    if (
-      Object.prototype.hasOwnProperty.call(
-        HOUSE_SCORES,
-        house
-      )
-    ) {
-      card.dataset.score = HOUSE_SCORES[house];
-    }
-
-  });
-</script>
-
-<!-- 原本的寶石積分動畫 -->
-<script src="house-cup.js"></script>
-
-<!-- =====================================
+<!-- =========================
      冠軍盾牌淡入動畫
-===================================== -->
+========================== -->
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
 
-  const champions = document.querySelectorAll(
-    ".champion-entry"
-  );
+if (
 
-  if (
-    window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
-  ) {
-    champions.forEach(function(champion) {
-      champion.classList.add("is-visible");
-    });
-    return;
-  }
+  !window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches
 
-  if (!("IntersectionObserver" in window)) {
-    champions.forEach(function(champion) {
-      champion.classList.add("is-visible");
-    });
-    return;
-  }
+  && "IntersectionObserver" in window
+
+) {
 
   const observer = new IntersectionObserver(
+
     function(entries) {
 
       entries.forEach(function(entry) {
 
         if (entry.isIntersecting) {
+
           entry.target.classList.add("is-visible");
+
           observer.unobserve(entry.target);
+
         }
 
       });
 
     },
+
     {
+
       threshold: 0.12
+
     }
+
   );
 
-  champions.forEach(function(champion) {
-    observer.observe(champion);
+  document.querySelectorAll(
+    ".champion-entry"
+  ).forEach(function(entry) {
+
+    entry.classList.add("will-reveal");
+
+    observer.observe(entry);
+
   });
 
-});
-</script>
+}
 
-<!-- =====================================
-     禁止右鍵與圖片拖曳
-===================================== -->
+/* 禁止右鍵 */
 
-<script>
-document.addEventListener("contextmenu", function(e) {
+document.addEventListener("contextmenu", function(e){
+
   e.preventDefault();
+
 });
 
-document.addEventListener("dragstart", function(e) {
+/* 禁止拖曳 */
+
+document.addEventListener("dragstart", function(e){
+
   e.preventDefault();
+
 });
+
 </script>
 
 </body>
+
 </html>

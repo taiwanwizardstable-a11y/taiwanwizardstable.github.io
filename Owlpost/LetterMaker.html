@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Owl Post · 信件製作工具</title>
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+
+  margin: 0;
+
+  background: #0b100e;
+
+  color: #ead9b7;
+
+  font-family:
+    "Noto Serif TC",
+    "Songti TC",
+    Georgia,
+    serif;
+
+  line-height: 1.75;
+
+}
+
+main {
+
+  max-width: 740px;
+
+  margin: 35px auto;
+
+  padding: 24px;
+
+  border: 1px solid #8b7046;
+
+  background: #131917;
+
+}
+
+h1 {
+
+  font-size: 28px;
+
+  font-weight: 400;
+
+  color: #e3c98e;
+
+}
+
+h2 {
+
+  font-size: 18px;
+
+  font-weight: 400;
+
+  color: #e3c98e;
+
+  margin: 26px 0 12px;
+
+}
+
+p {
+
+  font-size: 14px;
+
+}
+
+label {
+
+  display: block;
+
+  margin: 12px 0 5px;
+
+  color: #d4b987;
+
+}
+
+input,
+textarea,
+button {
+
+  font: inherit;
+
+}
+
+input,
+textarea {
+
+  width: 100%;
+
+  background: #080e0b;
+
+  border: 1px solid #8b7046;
+
+  color: #ead9b7;
+
+  padding: 12px;
+
+  border-radius: 0;
+
+  font-size: 16px;
+
+}
+
+textarea {
+
+  resize: vertical;
+
+}
+
+button {
+
+  padding: 11px 17px;
+
+  background: #c6a66b;
+
+  color: #151b14;
+
+  border: 1px solid #e3c98e;
+
+  cursor: pointer;
+
+  margin: 8px 5px 8px 0;
+
+}
+
+button:disabled {
+
+  opacity: 0.5;
+
+  cursor: wait;
+
+}
+
+.notice {
+
+  color: #baa686;
+
+  font-size: 13px;
+
+}
+
+.output {
+
+  padding: 16px;
+
+  border: 1px solid #8b7046;
+
+  margin-top: 18px;
+
+}
+
+.output textarea {
+
+  font-family: monospace;
+
+  font-size: 13px;
+
+}
+
+.status {
+
+  min-height: 1.8em;
+
+  color: #e3c98e;
+
+}
+
+a {
+
+  color: #e3c98e;
+
+}
+
+@media (max-width: 600px) {
+
+  main {
+
+    margin: 10px;
+
+    padding: 16px;
+
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+  <h1>
+    Owl Post · 信件製作
+  </h1>
+
+  <p>
+
+    填寫收件人與信件內容，在裝置上加密後
+    產生一組專屬密語。
+
+    只有加密後的 letters.json
+    需要上傳至官網。
+
+    這個工具不會自行傳送資料。
+
+  </p>
+
+  <p class="notice">
+
+    正式信件請使用自動產生的密語，
+    透過私訊交給對應成員。
+
+    密語請妥善保存；
+    工具不會替妳記錄或恢復密語。
+
+  </p>
+
+
+  <!-- =========================
+       第一區：郵務資料設定
+  ========================= -->
+
+  <h2>
+
+    1. 選擇郵務檔案
+
+  </h2>
+
+  <p class="notice">
+
+    第一次建立正式信件可使用空白郵務檔案，
+    不保留測試信件。
+
+    日後新增信件，務必先載入目前官網的
+    letters.json，以保留既有信件。
+
+  </p>
+
+  <label for="existing">
+
+    載入現有 letters.json
+
+  </label>
+
+  <input
+
+    type="file"
+
+    id="existing"
+
+    accept=".json,application/json"
+
+  >
+
+  <label for="paste">
+
+    或貼上現有 JSON 內容
+
+  </label>
+
+  <textarea
+
+    id="paste"
+
+    rows="3"
+
+    placeholder="貼上現有 letters.json"
+
+  ></textarea>
+
+  <button id="load">
+
+    載入貼上的資料
+
+  </button>
+
+  <button id="new">
+
+    建立空白郵務檔案
+
+  </button>
+
+  <p
+    id="count"
+    class="status">
+  </p>
+
+
+  <!-- =========================
+       第二區：信件撰寫
+  ========================= -->
+
+  <h2>
+
+    2. 書寫新信件
+
+  </h2>
+
+  <form id="form">
+
+    <label for="recipient">
+
+      收件人
+
+    </label>
+
+    <input
+
+      id="recipient"
+
+      required
+
+      autocomplete="off"
+
+      placeholder="成員名稱"
+
+    >
+
+
+    <label for="title">
+
+      信件標題（可留空）
+
+    </label>
+
+    <input
+
+      id="title"
+
+      autocomplete="off"
+
+      placeholder="致親愛的……"
+
+    >
+
+
+    <label for="body">
+
+      信件內容
+
+    </label>
+
+    <textarea
+
+      id="body"
+
+      rows="9"
+
+      required
+
+      placeholder="在這裡寫下妳想對成員說的話"
+
+    ></textarea>
+
+
+    <label for="signature">
+
+      署名
+
+    </label>
+
+    <input
+
+      id="signature"
+
+      value="Taiwan Wizard's Table"
+
+      required
+
+    >
+
+
+    <button
+
+      type="submit"
+
+      id="add">
+
+      加密並產生專屬密語
+
+    </button>
+
+  </form>
+
+
+  <!-- =========================
+       產生專屬密語
+  ========================= -->
+
+  <div
+
+    class="output"
+
+    id="result"
+
+    hidden>
+
+    <label for="password">
+
+      這封信的專屬密語（請先妥善保存）
+
+    </label>
+
+    <input
+
+      id="password"
+
+      readonly
+
+      autocomplete="off"
+
+    >
+
+    <button id="copy-password">
+
+      複製密語
+
+    </button>
+
+    <p class="notice">
+
+      請私下傳給這位成員，
+      絕對不要將密語寫進公開的 GitHub 檔案。
+
+    </p>
+
+  </div>
+
+
+  <!-- =========================
+       第三區：匯出郵務資料
+  ========================= -->
+
+  <h2>
+
+    3. 匯出加密郵件資料
+
+  </h2>
+
+  <button id="download">
+
+    下載 letters.json
+
+  </button>
+
+  <button id="copy-json">
+
+    複製 JSON 完整語法
+
+  </button>
+
+  <textarea
+
+    id="export"
+
+    rows="7"
+
+    readonly
+
+    aria-label="加密資料"
+
+  ></textarea>
+
+  <p class="notice">
+
+    將下載的檔案放進官網的 Owlpost 資料夾，
+    覆蓋舊的 letters.json，
+    Commit 後等待 GitHub Pages 更新。
+
+  </p>
+
+  <p
+
+    class="status"
+
+    id="status"
+
+    role="status"
+
+    aria-live="polite">
+
+  </p>
+
+</main>
+
+
+<!-- =========================
+     私人信件加密系統
+========================= -->
+
+<script>
+
+const $ = id =>
+  document.getElementById(id);
+
+const enc = new TextEncoder();
+
+const from64 = s =>
+
+  Uint8Array.from(
+
+    atob(s),
+
+    c => c.charCodeAt(0)
+
+  );
+
+const to64 = bytes =>
+
+  btoa(String.fromCharCode(...bytes));
+
+const random = n =>
+
+  crypto.getRandomValues(
+
+    new Uint8Array(n)
+
+  );
+
+
+/* =========================
+   建立新的郵務資料
+========================= */
+
+const fresh = () => ({
+
+  version: 1,
+
+  iterations: 250000,
+
+  salt: to64(random(16)),
+
+  letters: {}
+
+});
+
+let mailbox = fresh();
+
+let pending = false;
+
+const status = $("status");
+
+
+/* =========================
+   更新信件數量及匯出資料
+========================= */
+
+function render() {
+
+  $("count").textContent =
+
+    "目前郵務檔案包含 " +
+
+    Object.keys(mailbox.letters).length +
+
+    " 封信件。";
+
+
+  $("export").value =
+
+    JSON.stringify(
+
+      mailbox,
+
+      null,
+
+      2
+
+    );
+
+}
+
+
+/* 清除目前顯示的密語 */
+
+function clearPassword() {
+
+  $("password").value = "";
+
+  $("result").hidden = true;
+
+}
+
+
+/* =========================
+   確認郵務資料格式
+========================= */
+
+function validated(raw) {
+
+  const m = JSON.parse(raw);
+
+  if (
+
+    m.version !== 1 ||
+
+    m.iterations !== 250000 ||
+
+    typeof m.salt !== "string" ||
+
+    from64(m.salt).length !== 16 ||
+
+    !m.letters ||
+
+    typeof m.letters !== "object" ||
+
+    Array.isArray(m.letters)
+
+  ) {
+
+    throw Error("格式錯誤");
+
+  }
+
+
+  for (
+
+    const [id,r] of Object.entries(m.letters)
+
+  ) {
+
+    if (
+
+      from64(id).length !== 32 ||
+
+      typeof r.iv !== "string" ||
+
+      from64(r.iv).length !== 12 ||
+
+      typeof r.ciphertext !== "string" ||
+
+      from64(r.ciphertext).length < 16
+
+    ) {
+
+      throw Error("無效的信件資料");
+
+    }
+
+  }
+
+  return m;
+
+}
+
+
+/* =========================
+   載入既有郵務資料
+========================= */
+
+function load(raw) {
+
+  if (pending) return;
+
+  try {
+
+    const next = validated(raw);
+
+    if (
+
+      Object.keys(mailbox.letters).length &&
+
+      !confirm(
+
+        "載入資料會取代目前工具中的郵務檔案。請確認已匯出需要保留的資料。"
+
+      )
+
+    ) {
+
+      return;
+
+    }
+
+
+    mailbox = next;
+
+    clearPassword();
+
+    render();
+
+    status.textContent =
+
+      "郵務檔案載入成功。";
+
+  }
+
+  catch(e) {
+
+    status.textContent =
+
+      "讀取失敗，請確認是正確的 letters.json。";
+
+  }
+
+}
+
+
+/* 讀取上傳檔案 */
+
+$("existing").addEventListener(
+
+  "change",
+
+  async function(e) {
+
+    const f = e.target.files[0];
+
+    if(f) {
+
+      load(await f.text());
+
+    }
+
+    e.target.value = "";
+
+  }
+
+);
+
+
+/* 讀取貼上的 JSON */
+
+$("load").onclick = function() {
+
+  load($("paste").value);
+
+};
+
+
+/* =========================
+   建立空白郵務資料
+========================= */
+
+$("new").onclick = function() {
+
+  if(pending) return;
+
+  if (
+
+    Object.keys(mailbox.letters).length &&
+
+    !confirm(
+
+      "清空目前工具中的郵務檔案？未匯出的信件將遺失。"
+
+    )
+
+  ) {
+
+    return;
+
+  }
+
+
+  mailbox = fresh();
+
+  clearPassword();
+
+  render();
+
+  status.textContent =
+
+    "已建立空白郵務檔案。";
+
+};
+
+
+/* =========================
+   製作與加密新信件
+========================= */
+
+$("form").addEventListener(
+
+  "submit",
+
+  async function(e) {
+
+    e.preventDefault();
+
+    if(pending) return;
+
+
+    /* 確認安全環境 */
+
+    if (
+
+      !window.isSecureContext ||
+
+      !crypto.subtle
+
+    ) {
+
+      status.textContent =
+
+        "此工具需要 HTTPS 或支援 Web Crypto 的安全本機頁面。";
+
+      return;
+
+    }
+
+
+    /* 提醒保存上一封信的密語 */
+
+    if (
+
+      !$("result").hidden &&
+
+      !confirm(
+
+        "請確認已保存上一封信的專屬密語，再繼續。"
+
+      )
+
+    ) {
+
+      return;
+
+    }
+
+
+    /* 讀取信件資訊 */
+
+    const recipient =
+
+      $("recipient").value.trim();
+
+    const body =
+
+      $("body").value;
+
+    const signature =
+
+      $("signature").value.trim();
+
+
+    if (
+
+      !recipient ||
+
+      !body.trim() ||
+
+      !signature
+
+    ) {
+
+      status.textContent =
+
+        "請填寫收件人、內容及署名。";
+
+      return;
+
+    }
+
+
+    const title =
+
+      $("title").value.trim() ||
+
+      "致親愛的 " + recipient;
+
+
+    const letter = {
+
+      recipient,
+
+      title,
+
+      body,
+
+      signature
+
+    };
+
+
+    /* 自動產生高強度專屬密語 */
+
+    const password =
+
+      "TWT-" +
+
+      to64(random(18))
+
+        .replace(/\+/g,"-")
+
+        .replace(/\//g,"_")
+
+        .replace(/=+$/,"");
+
+
+    pending = true;
+
+    $("add").disabled = true;
+
+    $("new").disabled = true;
+
+    $("load").disabled = true;
+
+    $("existing").disabled = true;
+
+
+    status.textContent =
+
+      "正在加密信件⋯";
+
+
+    try {
+
+      /* 產生專屬金鑰 */
+
+      const material =
+
+        await crypto.subtle.importKey(
+
+          "raw",
+
+          enc.encode(password),
+
+          "PBKDF2",
+
+          false,
+
+          ["deriveBits"]
+
+        );
+
+
+      const bits = new Uint8Array(
+
+        await crypto.subtle.deriveBits(
+
+          {
+
+            name: "PBKDF2",
+
+            hash: "SHA-256",
+
+            salt: from64(mailbox.salt),
+
+            iterations: mailbox.iterations
+
+          },
+
+          material,
+
+          512
+
+        )
+
+      );
+
+
+      const id =
+
+        to64(bits.slice(0,32));
+
+
+      if (
+
+        Object.prototype.hasOwnProperty.call(
+
+          mailbox.letters,
+
+          id
+
+        )
+
+      ) {
+
+        throw Error("重複密語");
+
+      }
+
+
+      const key =
+
+        await crypto.subtle.importKey(
+
+          "raw",
+
+          bits.slice(32),
+
+          {name: "AES-GCM"},
+
+          false,
+
+          ["encrypt"]
+
+        );
+
+
+      const iv = random(12);
+
+
+      /* 加密收件人、標題、內文及署名 */
+
+      const ciphertext =
+
+        await crypto.subtle.encrypt(
+
+          {
+
+            name: "AES-GCM",
+
+            iv
+
+          },
+
+          key,
+
+          enc.encode(JSON.stringify(letter))
+
+        );
+
+
+      /* 轉換加密資料 */
+
+      let binary = "";
+
+      const bytes =
+
+        new Uint8Array(ciphertext);
+
+
+      for (
+
+        let i = 0;
+
+        i < bytes.length;
+
+        i += 8192
+
+      ) {
+
+        binary +=
+
+          String.fromCharCode(
+
+            ...bytes.subarray(i,i+8192)
+
+          );
+
+      }
+
+
+      /* 保存加密信件 */
+
+      mailbox.letters[id] = {
+
+        iv: to64(iv),
+
+        ciphertext: btoa(binary)
+
+      };
+
+
+      /* 顯示新信件密語 */
+
+      $("password").value = password;
+
+      $("result").hidden = false;
+
+
+      /* 清空書寫欄位 */
+
+      $("recipient").value = "";
+
+      $("title").value = "";
+
+      $("body").value = "";
+
+
+      render();
+
+
+      status.textContent =
+
+        "已建立加密信件。請保存密語並匯出資料。";
+
+    }
+
+    catch(e) {
+
+      status.textContent =
+
+        "無法加密信件，請重試。";
+
+    }
+
+    finally {
+
+      pending = false;
+
+      $("add").disabled = false;
+
+      $("new").disabled = false;
+
+      $("load").disabled = false;
+
+      $("existing").disabled = false;
+
+    }
+
+  }
+
+);
+
+
+/* =========================
+   複製功能
+========================= */
+
+async function copy(id) {
+
+  const field = $(id);
+
+  field.focus();
+
+  field.select();
+
+  try {
+
+    await navigator.clipboard.writeText(
+
+      field.value
+
+    );
+
+    status.textContent = "已複製。";
+
+  }
+
+  catch(e) {
+
+    status.textContent =
+
+      "已選取文字，請使用裝置的複製功能。";
+
+  }
+
+}
+
+
+$("copy-password").onclick =
+
+  () => copy("password");
+
+
+$("copy-json").onclick =
+
+  () => copy("export");
+
+
+/* =========================
+   下載完整加密郵務資料
+========================= */
+
+$("download").onclick = function() {
+
+  const url = URL.createObjectURL(
+
+    new Blob(
+
+      [$("export").value],
+
+      {type: "application/json"}
+
+    )
+
+  );
+
+
+  const a = document.createElement("a");
+
+  a.href = url;
+
+  a.download = "letters.json";
+
+  document.body.append(a);
+
+  a.click();
+
+  a.remove();
+
+
+  setTimeout(
+
+    () => URL.revokeObjectURL(url),
+
+    1000
+
+  );
+
+};
+
+
+render();
+
+</script>
+
+</body>
+</html>

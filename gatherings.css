@@ -1,227 +1,1175 @@
 @charset "UTF-8";
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Noto+Serif+TC:wght@300;400;600&display=swap');
+/* =========================
+   全站統一字型
+========================= */
 
-*{
-  box-sizing:border-box;
-  scroll-behavior:smooth;
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Noto+Serif+TC:wght@300;400;500;600&display=swap');
+
+/* =========================
+   全站基本設定
+========================= */
+
+:root {
+
+  --gold: #c3a46e;
+
+  --gold-light: #e0c796;
+
+  --gold-dim: rgba(195,164,110,0.24);
+
+  --text: #d8c7a7;
+
+  --sidebar-width: 252px;
+
+  --english:
+    "Cinzel",
+    "Baskerville",
+    "Palatino Linotype",
+    Georgia,
+    serif;
+
+  --chinese:
+    "Noto Serif TC",
+    "Songti TC",
+    "Noto Serif CJK TC",
+    "PMingLiU",
+    serif;
+
 }
 
-body{
-  margin:0;
-  background:#050505;
-  color:white;
-  font-family:"Noto Serif TC", serif;
+* {
+
+  box-sizing: border-box;
+
 }
 
-.page{
-  min-height:100vh;
+html {
+
+  min-height: 100%;
+
+  background: #080807;
+
+}
+
+body {
+
+  position: relative;
+
+  isolation: isolate;
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  background: transparent;
+
+  color: var(--text);
+
+  font-family: var(--chinese);
+
+}
+
+/* =========================
+   全站固定藝術壁紙
+========================= */
+
+body::before {
+
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: -1;
+
+  pointer-events: none;
+
   background-image:
-  linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.88)),
-  url("IMG_0580.png");
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  display:flex;
+
+    linear-gradient(
+      rgba(0,0,0,0.12),
+      rgba(0,0,0,0.21)
+    ),
+
+    url("images/All/IMG_1607.png");
+
+  background-size: cover;
+
+  background-position: center;
+
+  background-repeat: no-repeat;
+
 }
 
-.sidebar{
-  width:280px;
-  min-height:100vh;
-  padding:50px 28px;
-  border-right:1px solid rgba(184,148,92,0.2);
-  background:rgba(0,0,0,0.45);
-  backdrop-filter:blur(8px);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
+/* =========================
+   網頁整體結構
+========================= */
+
+.page {
+
+  min-height: 100vh;
+
+  display: grid;
+
+  grid-template-columns:
+
+    var(--sidebar-width)
+
+    minmax(0,1fr);
+
+  align-items: start;
+
 }
 
-.logo{
-  width:160px;
-  margin-bottom:60px;
-  filter:drop-shadow(0 0 12px rgba(184,148,92,0.3));
+a {
+
+  color: inherit;
+
+  text-decoration: none;
+
 }
 
-nav{
-  width:100%;
-  display:flex;
-  flex-direction:column;
-  gap:22px;
+a:focus-visible {
+
+  outline: 1px solid var(--gold-light);
+
+  outline-offset: 4px;
+
 }
 
-nav a{
-  color:#b8945c;
-  text-decoration:none;
-  font-family:"Cinzel", serif;
-  font-size:14px;
-  letter-spacing:4px;
-  padding:14px 12px;
-  border-bottom:1px solid rgba(184,148,92,0.18);
-  transition:0.3s;
+/* =========================
+   全站統一側邊導覽列
+========================= */
+
+.sidebar {
+
+  position: sticky;
+
+  top: 0;
+
+  min-height: 100vh;
+
+  max-height: 100vh;
+
+  overflow-y: auto;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: stretch;
+
+  padding: 42px 24px 30px;
+
+  background:
+
+    linear-gradient(
+      180deg,
+      rgba(16,15,12,0.95),
+      rgba(6,6,6,0.92)
+    );
+
+  border-right:
+
+    1px solid var(--gold-dim);
+
+  box-shadow:
+
+    8px 0 28px rgba(0,0,0,0.20);
+
 }
 
-nav a:hover{
-  color:#e1bf87;
-  padding-left:22px;
-  text-shadow:0 0 16px rgba(184,148,92,0.4);
+/* =========================
+   TWT Logo
+========================= */
+
+.logo-link {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 100%;
+
+  margin: 0 auto 36px;
+
 }
 
-.content{
-  flex:1;
-  min-height:100vh;
-  padding:80px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+.logo {
+
+  display: block;
+
+  width: 145px;
+
+  max-width: 100%;
+
+  height: auto;
+
+  object-fit: contain;
+
 }
 
-.gatherings-section{
-  width:100%;
-  max-width:1100px;
+/* =========================
+   全站統一導覽目錄
+========================= */
+
+.navigation {
+
+  display: grid;
+
+  gap: 0;
+
+  border-top:
+
+    1px solid var(--gold-dim);
+
 }
 
-.small-title{
-  color:rgba(184,148,92,0.7);
-  font-family:"Cinzel", serif;
-  font-size:13px;
-  letter-spacing:6px;
-  text-transform:uppercase;
+.navigation a {
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  min-height: 55px;
+
+  padding: 13px 21px 13px 12px;
+
+  font-family: var(--english);
+
+  font-size: 13px;
+
+  font-weight: 400;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1.7px;
+
+  line-height: 1.5;
+
+  color: var(--gold);
+
+  border-bottom:
+
+    1px solid var(--gold-dim);
+
+  transition:
+
+    background 0.22s ease,
+
+    color 0.22s ease;
+
 }
 
-h1{
-  margin:18px 0 30px;
-  color:#d8c39a;
-  font-family:"Cinzel", serif;
-  font-size:56px;
-  letter-spacing:4px;
-  text-shadow:0 0 18px rgba(0,0,0,0.9);
+/* 導覽列菱形裝飾 */
+
+.navigation a::after {
+
+  content: "";
+
+  position: absolute;
+
+  right: 9px;
+
+  top: 50%;
+
+  width: 5px;
+
+  height: 5px;
+
+  border:
+
+    1px solid rgba(195,164,110,0.55);
+
+  transform:
+
+    translateY(-50%) rotate(45deg);
+
+  transition:
+
+    background 0.22s ease,
+
+    border-color 0.22s ease;
+
 }
 
-.intro{
-  color:#b8945c;
-  line-height:2.4;
-  letter-spacing:1px;
-  font-size:15px;
-  margin-bottom:70px;
+/* 目前所在頁面 */
+
+.navigation a:hover,
+.navigation a:focus-visible,
+.navigation a[aria-current="page"] {
+
+  color: var(--gold-light);
+
+  background:
+
+    rgba(195,164,110,0.09);
+
 }
 
-.gathering-grid{
-  display:grid;
-  grid-template-columns:repeat(2, 1fr);
-  gap:34px;
+.navigation a:hover::after,
+.navigation a:focus-visible::after,
+.navigation a[aria-current="page"]::after {
+
+  background: var(--gold-light);
+
+  border-color: var(--gold-light);
+
 }
 
-.gathering-card{
-  min-height:330px;
-  padding:42px;
-  border-radius:24px;
-  text-decoration:none;
-  background:rgba(0,0,0,0.42);
-  border:1px solid rgba(184,148,92,0.24);
-  backdrop-filter:blur(8px);
-  box-shadow:0 0 38px rgba(0,0,0,0.42);
-  transition:0.35s ease;
-  position:relative;
-  overflow:hidden;
+/* =========================
+   Gatherings 內容區域
+========================= */
+
+.content {
+
+  min-width: 0;
+
+  min-height: 100vh;
+
+  padding:
+
+    clamp(38px,6vw,85px)
+
+    clamp(22px,5vw,80px);
+
 }
 
-.gathering-card:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  opacity:0;
-  transition:0.35s ease;
-  pointer-events:none;
+.gatherings-section {
+
+  max-width: 790px;
+
+  margin: 0 auto;
+
+  padding:
+
+    clamp(34px,5vw,65px)
+
+    clamp(18px,4vw,55px);
+
+  text-align: center;
+
+  background:
+
+    rgba(5,5,5,0.47);
+
+  border:
+
+    1px solid rgba(195,164,110,0.24);
+
+  box-shadow:
+
+    inset 0 0 0 5px
+
+    rgba(0,0,0,0.16);
+
 }
 
-.gathering-card:hover{
-  transform:translateY(-6px);
-  border-color:rgba(216,195,154,0.5);
+/* =========================
+   頁面品牌名稱
+========================= */
+
+.small-title {
+
+  margin: 0 0 12px;
+
+  color: var(--gold);
+
+  font-family: var(--english);
+
+  font-size: 12px;
+
+  letter-spacing: 0.2em;
+
+  line-height: 1.7;
+
 }
 
-.gathering-card:hover:before{
-  opacity:1;
+/* =========================
+   頁面主標題
+========================= */
+
+.page-title {
+
+  margin: 0;
+
+  color: var(--gold-light);
+
+  font-family: var(--english);
+
+  font-size:
+
+    clamp(25px,3.2vw,40px);
+
+  font-weight: 400;
+
+  letter-spacing: 0.12em;
+
+  line-height: 1.4;
+
 }
 
-.gathering-card.first:before{
-  background:radial-gradient(circle at top left, rgba(184,148,92,0.2), transparent 55%);
+/* =========================
+   古金分隔裝飾
+========================= */
+
+.ornament {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  margin: 26px auto 42px;
+
 }
 
-.gathering-card.second:before{
-  background:radial-gradient(circle at top left, rgba(120,150,190,0.18), transparent 55%);
+.ornament::before,
+.ornament::after {
+
+  content: "";
+
+  height: 1px;
+
+  width: min(25%,110px);
+
+  background:
+
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--gold)
+    );
+
 }
 
-.gathering-number{
-  color:#b8945c;
-  font-family:"Cinzel", serif;
-  font-size:13px;
-  letter-spacing:4px;
-  text-transform:uppercase;
+.ornament::after {
+
+  transform: rotate(180deg);
+
 }
 
-.gathering-card h2{
-  margin:30px 0 24px;
-  color:#d8c39a;
-  font-family:"Cinzel", serif;
-  font-size:34px;
-  letter-spacing:2px;
-  line-height:1.35;
+.ornament span {
+
+  width: 7px;
+
+  height: 7px;
+
+  border: 1px solid var(--gold);
+
+  transform: rotate(45deg);
+
 }
 
-.gathering-card p{
-  color:rgba(255,255,255,0.72);
-  line-height:2;
-  letter-spacing:1px;
-  font-size:15px;
+/* =========================
+   聚會總覽介紹
+========================= */
+
+.intro {
+
+  margin: 0 auto 42px;
+
+  color: var(--text);
+
+  font-family: var(--chinese);
+
+  font-size:
+
+    clamp(15px,1.7vw,18px);
+
+  font-weight: 400;
+
+  line-height: 2.35;
+
+  letter-spacing: 0.08em;
+
+  overflow-wrap: anywhere;
+
 }
 
-.date{
-  margin-top:36px;
-  color:#b8945c;
-  font-family:"Cinzel", serif;
-  letter-spacing:3px;
-  font-size:14px;
+/* =========================
+   古典聚會檔案索引
+========================= */
+
+.gathering-grid {
+
+  display: grid;
+
+  gap: 24px;
+
+  text-align: left;
+
 }
 
-/* 手機版 */
+/* 聚會卡片 */
 
-@media (max-width:1000px){
+.gathering-card {
 
-  .page{
-    flex-direction:column;
+  position: relative;
+
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns:
+
+    minmax(110px,0.75fr)
+
+    minmax(0,2fr);
+
+  align-items: stretch;
+
+  padding: 6px;
+
+  border:
+
+    1px solid rgba(195,164,110,0.65);
+
+  background:
+
+    linear-gradient(
+      130deg,
+      var(--event-color),
+      #080b0d
+    );
+
+  box-shadow:
+
+    0 10px 25px #0005;
+
+  transition:
+
+    border-color 0.25s,
+
+    box-shadow 0.25s,
+
+    transform 0.25s;
+
+}
+
+/* =========================
+   第二次聚會
+   軍藍 × 古金
+========================= */
+
+.second {
+
+  --event-color: #182635;
+
+  --event-line: #a48b66;
+
+}
+
+/* =========================
+   第一次聚會
+   墨綠 × 古金
+========================= */
+
+.first {
+
+  --event-color: #182a24;
+
+  --event-line: #a99469;
+
+}
+
+/* =========================
+   卡片金屬角飾
+========================= */
+
+.gathering-card::before,
+.gathering-card::after {
+
+  content: "";
+
+  width: 16px;
+
+  height: 16px;
+
+  position: absolute;
+
+  pointer-events: none;
+
+}
+
+.gathering-card::before {
+
+  top: 3px;
+
+  left: 3px;
+
+  border-top:
+
+    1px solid var(--gold-light);
+
+  border-left:
+
+    1px solid var(--gold-light);
+
+}
+
+.gathering-card::after {
+
+  bottom: 3px;
+
+  right: 3px;
+
+  border-bottom:
+
+    1px solid var(--gold-light);
+
+  border-right:
+
+    1px solid var(--gold-light);
+
+}
+
+/* 滑鼠移入效果 */
+
+.gathering-card:hover,
+.gathering-card:focus-visible {
+
+  border-color: var(--gold-light);
+
+  box-shadow:
+
+    0 14px 30px #0008;
+
+  transform: translateY(-3px);
+
+}
+
+/* =========================
+   聚會日期欄位
+========================= */
+
+.gathering-meta {
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: flex-start;
+
+  gap: 16px;
+
+  min-width: 0;
+
+  padding: 21px 15px;
+
+  background:
+
+    rgba(0,0,0,0.22);
+
+  border:
+
+    1px solid rgba(195,164,110,0.22);
+
+}
+
+/* 聚會屆次 */
+
+.gathering-number {
+
+  font-family: var(--english);
+
+  font-size: 11px;
+
+  line-height: 1.7;
+
+  letter-spacing: 0.08em;
+
+  color: var(--gold);
+
+  overflow-wrap: normal;
+
+}
+
+/* 聚會日期 */
+
+.date {
+
+  color: var(--gold-light);
+
+  font-family: var(--english);
+
+  font-size: 15px;
+
+  line-height: 1.6;
+
+  letter-spacing: 0.02em;
+
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+
+}
+
+.date-end {
+
+  display: block;
+
+  font-size: 12px;
+
+  color: var(--event-line);
+
+}
+
+/* =========================
+   聚會內容區域
+========================= */
+
+.gathering-details {
+
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  padding: 23px 22px;
+
+  border:
+
+    1px solid rgba(195,164,110,0.22);
+
+  border-left: 0;
+
+  background:
+
+    linear-gradient(
+      110deg,
+      rgba(0,0,0,0.05),
+      rgba(0,0,0,0.19)
+    );
+
+}
+
+/* 聚會名稱 */
+
+.gathering-details h2 {
+
+  margin: 0 0 16px;
+
+  color: var(--gold-light);
+
+  font-family: var(--english);
+
+  font-size:
+
+    clamp(19px,2.1vw,25px);
+
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.035em;
+
+  overflow-wrap: anywhere;
+
+}
+
+/* 聚會描述 */
+
+.gathering-details p {
+
+  margin: 0 0 21px;
+
+  color: var(--text);
+
+  font-family: var(--chinese);
+
+  font-size: 14px;
+
+  font-weight: 400;
+
+  line-height: 2.05;
+
+  letter-spacing: 0.045em;
+
+  overflow-wrap: anywhere;
+
+}
+
+/* =========================
+   進入聚會紀錄
+========================= */
+
+.gathering-link {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  width: 100%;
+
+  margin-top: auto;
+
+  padding-top: 13px;
+
+  border-top:
+
+    1px solid rgba(195,164,110,0.24);
+
+  color: var(--gold);
+
+  font-family: var(--english);
+
+  font-size: 10px;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.1em;
+
+}
+
+.gathering-link span {
+
+  color: var(--gold-light);
+
+  font-family: Georgia,serif;
+
+  font-size: 15px;
+
+  transition: transform 0.25s;
+
+}
+
+.gathering-card:hover .gathering-link span {
+
+  transform: translateX(3px);
+
+}
+
+/* =========================
+   平板聚會檔案排列
+========================= */
+
+@media (min-width: 761px) and (max-width: 1100px) {
+
+  .gathering-card {
+
+    grid-template-columns: 1fr;
+
   }
 
-  .sidebar{
-    width:100%;
-    min-height:auto;
-    padding:32px 24px;
-    border-right:none;
-    border-bottom:1px solid rgba(184,148,92,0.2);
+  .gathering-meta {
+
+    flex-direction: row;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 12px 15px;
+
   }
 
-  nav{
-    flex-direction:row;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:12px;
+  .date {
+
+    font-size: 13px;
+
   }
 
-  nav a{
-    font-size:12px;
-    padding:10px;
+  .date-end {
+
+    display: inline;
+
+    font-size: inherit;
+
   }
 
-  .content{
-    padding:50px 24px;
+  .gathering-details {
+
+    border-left:
+
+      1px solid rgba(195,164,110,0.22);
+
+    border-top: 0;
+
   }
 
-  .gathering-grid{
-    grid-template-columns:1fr;
+}
+
+/* =========================
+   全站統一手機導覽列
+========================= */
+
+@media (max-width: 760px) {
+
+  .page {
+
+    display: block;
+
   }
 
-  h1{
-    font-size:42px;
+  .sidebar {
+
+    position: relative;
+
+    min-height: auto;
+
+    max-height: none;
+
+    overflow-y: visible;
+
+    padding: 24px 20px 20px;
+
+    border-right: 0;
+
+    border-bottom:
+
+      1px solid var(--gold-dim);
+
+  }
+
+  .logo-link {
+
+    margin-bottom: 20px;
+
+  }
+
+  .logo {
+
+    width: 100px;
+
+  }
+
+  .navigation {
+
+    grid-template-columns:
+
+      repeat(2,minmax(0,1fr));
+
+  }
+
+  .navigation a {
+
+    min-height: 47px;
+
+    font-size: 12px;
+
+    letter-spacing: 1.2px;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 10px 17px;
+
+  }
+
+  .navigation a:nth-child(odd) {
+
+    border-right:
+
+      1px solid var(--gold-dim);
+
+  }
+
+  .navigation a::after {
+
+    display: none;
+
+  }
+
+  .navigation a:last-child {
+
+    grid-column: 1 / -1;
+
+    border-right: none;
+
+  }
+
+  /* 手機內容區域 */
+
+  .content {
+
+    min-height: auto;
+
+    padding: 25px 16px 35px;
+
+  }
+
+  .gatherings-section {
+
+    padding: 32px 12px;
+
+  }
+
+  .small-title {
+
+    font-size: 10px;
+
+  }
+
+  .page-title {
+
+    font-size: 25px;
+
+    letter-spacing: 0.08em;
+
+  }
+
+  .ornament {
+
+    margin: 20px auto 28px;
+
+  }
+
+  .intro {
+
+    font-size: 15px;
+
+    letter-spacing: 0.045em;
+
+    line-height: 2.15;
+
+    margin-bottom: 30px;
+
+  }
+
+  /* 手機聚會檔案排列 */
+
+  .gathering-grid {
+
+    gap: 20px;
+
+  }
+
+  .gathering-card {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .gathering-meta {
+
+    flex-direction: row;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    flex-wrap: wrap;
+
+  }
+
+  .gathering-number {
+
+    font-size: 10px;
+
+  }
+
+  .date {
+
+    font-size: 12px;
+
+  }
+
+  .date-end {
+
+    display: inline;
+
+    font-size: inherit;
+
+  }
+
+  .gathering-details {
+
+    padding: 21px 15px;
+
+    border-left:
+
+      1px solid rgba(195,164,110,0.22);
+
+    border-top: 0;
+
+  }
+
+  .gathering-details h2 {
+
+    font-size: 21px;
+
+  }
+
+  .gathering-details p {
+
+    font-size: 14px;
+
+  }
+
+}
+
+/* =========================
+   小型手機
+========================= */
+
+@media (max-width: 360px) {
+
+  .navigation a {
+
+    font-size: 11px;
+
+    letter-spacing: 0.8px;
+
+  }
+
+  .intro {
+
+    font-size: 14px;
+
+    letter-spacing: 0;
+
+  }
+
+  .gathering-details h2 {
+
+    font-size: 19px;
+
+  }
+
+}
+
+/* =========================
+   減少動態效果
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  * {
+
+    transition: none !important;
+
+  }
+
+  .gathering-card:hover {
+
+    transform: none;
+
   }
 
 }

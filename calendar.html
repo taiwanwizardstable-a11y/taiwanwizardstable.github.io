@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 
 <html lang="zh-Hant">
@@ -6,11 +7,12 @@
 
   <meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
   <title>Calendar | Taiwan Wizard's Table</title>
 
-  <link rel="stylesheet" href="calendar.css">
+  <link rel="stylesheet" href="calendar.css?v=20261231-v1">
 
 </head>
 
@@ -20,16 +22,19 @@
 
   <aside class="sidebar">
 
-    <a href="home.html">
+    <a class="logo-link"
+       href="home.html"
+       aria-label="返回首頁">
 
       <img
         class="logo"
-        src="https://i.ibb.co/DDqZVRrd/A6-FD1-A22-C056-4815-A460-02-B004988-C34.png"
+        src="images/0DAB6F23-9A90-4699-BD9E-8E87BA903B29.PNG"
+        alt="Taiwan Wizard's Table"
       >
 
     </a>
 
-    <nav>
+    <nav class="navigation" aria-label="主選單">
 
       <a href="founder.html">Founder</a>
 
@@ -39,11 +44,15 @@
 
       <a href="common-room.html">Common Room</a>
 
+      <a href="Owlpost/Index.html">Owl Post</a>
+
       <a href="tracks.html">Tracks</a>
 
       <a href="house-cup.html">House Cup</a>
 
-      <a href="calendar.html">Calendar</a>
+      <a href="calendar.html" aria-current="page">
+        Calendar
+      </a>
 
       <a href="joinus.html">Join Us</a>
 
@@ -59,9 +68,15 @@
         Taiwan Wizard's Table
       </p>
 
-      <h1>
+      <h1 class="page-title">
         Calendar
       </h1>
+
+      <div class="ornament" aria-hidden="true">
+
+        <span></span>
+
+      </div>
 
       <p class="calendar-intro">
 
@@ -70,12 +85,20 @@
 
       </p>
 
+      <!-- Google 日曆 -->
+
       <div class="calendar-box">
 
         <iframe
-          src="https://calendar.google.com/calendar/embed?src=taiwanwizardstable%40gmail.com&ctz=Asia%2FTaipei&bgcolor=%23000000&color=%23B8945C"
-          frameborder="0"
+
+          class="calendar-frame"
+
+          title="TWT 交誼廳活動日曆"
+
+          src="https://calendar.google.com/calendar/embed?src=taiwanwizardstable%40gmail.com&amp;ctz=Asia%2FTaipei&amp;bgcolor=%23ffffff&amp;color=%23B8945C"
+
           scrolling="no">
+
         </iframe>
 
       </div>
@@ -85,7 +108,8 @@
   </main>
 
 </div>
-  <script>
+
+<script>
 
 document.addEventListener("contextmenu", function(e){
 

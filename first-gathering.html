@@ -1,16 +1,15 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="zh-Hant">
 
 <head>
 
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>First Gathering | Taiwan Wizard's Table</title>
 
-  <link rel="stylesheet" href="first-gathering.css">
+  <link rel="stylesheet" href="first-gathering.css?v=20261231-v1">
 
 </head>
 
@@ -20,31 +19,24 @@
 
   <aside class="sidebar">
 
-    <a href="home.html">
-
+    <a class="logo-link" href="home.html" aria-label="返回首頁">
       <img
         class="logo"
-        src="https://i.ibb.co/DDqZVRrd/A6-FD1-A22-C056-4815-A460-02-B004988-C34.png"
+        src="images/0DAB6F23-9A90-4699-BD9E-8E87BA903B29.PNG"
+        alt="Taiwan Wizard's Table"
       >
-
     </a>
 
-    <nav>
+    <nav class="navigation" aria-label="主選單">
 
       <a href="founder.html">Founder</a>
-
       <a href="members.html">Members</a>
-
-      <a href="gatherings.html">Gatherings</a>
-
+      <a href="gatherings.html" aria-current="true">Gatherings</a>
       <a href="common-room.html">Common Room</a>
-
+      <a href="Owlpost/Index.html">Owl Post</a>
       <a href="tracks.html">Tracks</a>
-
       <a href="house-cup.html">House Cup</a>
-
       <a href="calendar.html">Calendar</a>
-
       <a href="joinus.html">Join Us</a>
 
     </nav>
@@ -55,65 +47,113 @@
 
     <section class="gathering-section">
 
-      <p class="small-title">
-        Taiwan Wizard's Table
-      </p>
+      <a class="back-link" href="gatherings.html">
+        ← Gatherings
+      </a>
 
-      <h1>
-        First Gathering
-      </h1>
+      <header class="gathering-heading">
 
-      <p class="gathering-subtitle">
-        2026.03.21
-      </p>
+        <p class="small-title">
+          Taiwan Wizard's Table
+        </p>
+
+        <h1 class="page-title">
+          First Gathering
+        </h1>
+
+        <p class="event-title">
+          The First Table
+        </p>
+
+        <time class="gathering-subtitle" datetime="2026-03-21">
+          2026.03.21
+        </time>
+
+        <div class="ornament" aria-hidden="true">
+          <span></span>
+        </div>
+
+      </header>
 
       <p class="gathering-intro">
-
-        那天的長桌上有徽章、手寫姓名、道具、禮物，
+        那天的長桌上有徽章、手寫姓名、道具、禮物，<br>
         與被悄悄藏進細節裡的魔法。
-
       </p>
 
-      <!-- 主圖 -->
+      <!-- 主照片 -->
 
-      <div class="hero-photo">
+      <button class="hero-photo photo-button"
+              type="button"
+              aria-label="放大主照片">
 
         <img
           src="https://i.ibb.co/LDZxsnZL/IMG-2845.jpg"
           alt="First Gathering"
         >
 
-      </div>
+      </button>
 
-      <!-- 照片牆 -->
+      <!-- 聚會相冊 -->
+
+      <h2 class="section-title">
+        Gallery
+      </h2>
 
       <div class="photo-grid">
 
-        <img src="https://i.ibb.co/bRDWQ7jM/IMG-5945.jpg">
+        <button class="photo-button" type="button">
+          <img src="https://i.ibb.co/bRDWQ7jM/IMG-5945.jpg"
+               alt="聚會紀錄照片 1" loading="lazy">
+        </button>
 
-        <img src="https://i.ibb.co/Gf3TPgXB/IMG-5946.jpg">
+        <button class="photo-button" type="button">
+          <img src="https://i.ibb.co/Gf3TPgXB/IMG-5946.jpg"
+               alt="聚會紀錄照片 2" loading="lazy">
+        </button>
 
-        <img src="https://i.ibb.co/sdQdTZy4/IMG-5947.jpg">
+        <button class="photo-button" type="button">
+          <img src="https://i.ibb.co/sdQdTZy4/IMG-5947.jpg"
+               alt="聚會紀錄照片 3" loading="lazy">
+        </button>
 
-        <img src="https://i.ibb.co/vCWnczXq/IMG-5948.jpg">
+        <button class="photo-button" type="button">
+          <img src="https://i.ibb.co/vCWnczXq/IMG-5948.jpg"
+               alt="聚會紀錄照片 4" loading="lazy">
+        </button>
 
-        <img src="https://i.ibb.co/0p6wpq3z/IMG-5949.jpg">
+        <button class="photo-button" type="button">
+          <img src="https://i.ibb.co/0p6wpq3z/IMG-5949.jpg"
+               alt="聚會紀錄照片 5" loading="lazy">
+        </button>
 
-        <img src="https://i.ibb.co/3mqjQ31J/IMG-5950.jpg">
+        <button class="photo-button" type="button">
+          <img src="https://i.ibb.co/3mqjQ31J/IMG-5950.jpg"
+               alt="聚會紀錄照片 6" loading="lazy">
+        </button>
 
-        <img src="https://i.ibb.co/b5nPSypp/IMG-5951.jpg">
+        <button class="photo-button" type="button">
+          <img src="https://i.ibb.co/b5nPSypp/IMG-5951.jpg"
+               alt="聚會紀錄照片 7" loading="lazy">
+        </button>
 
-        <img src="https://i.ibb.co/Z1JvcyLv/IMG-5952.jpg">
+        <button class="photo-button" type="button">
+          <img src="https://i.ibb.co/Z1JvcyLv/IMG-5952.jpg"
+               alt="聚會紀錄照片 8" loading="lazy">
+        </button>
 
       </div>
 
-      <!-- 參與巫師 -->
+      <!-- 出席名冊 -->
 
-      <div class="attendees-box">
+      <section class="attendees-box">
 
-        <h2>
+        <h2 class="section-title">
           Wizards Attended
         </h2>
+
+        <p class="attendee-count">
+          23 Members
+        </p>
 
         <div class="attendee-list">
 
@@ -143,7 +183,11 @@
 
         </div>
 
-      </div>
+      </section>
+
+      <a class="return-link" href="gatherings.html">
+        ← Back to Gatherings
+      </a>
 
     </section>
 
@@ -151,19 +195,67 @@
 
 </div>
 
+<!-- 照片放大視窗 -->
+
+<dialog class="lightbox"
+        id="lightbox"
+        aria-label="放大照片">
+
+  <button class="lightbox-close"
+          type="button"
+          aria-label="關閉照片">
+    ×
+  </button>
+
+  <img id="lightbox-image" alt="">
+
+</dialog>
+
 <script>
 
-document.addEventListener("contextmenu", function(e){
-  e.preventDefault();
+const lightbox = document.getElementById("lightbox");
+
+const lightboxImage =
+  document.getElementById("lightbox-image");
+
+document.querySelectorAll(".photo-button").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const image = button.querySelector("img");
+
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+
+    lightbox.showModal();
+
+  });
+
 });
 
-document.addEventListener("dragstart", function(e){
-  e.preventDefault();
+document.querySelector(".lightbox-close")
+  .addEventListener("click", () => lightbox.close());
+
+lightbox.addEventListener("click", e => {
+
+  const rect = lightbox.getBoundingClientRect();
+
+  if (
+    e.clientX < rect.left ||
+    e.clientX > rect.right ||
+    e.clientY < rect.top ||
+    e.clientY > rect.bottom
+  ) {
+    lightbox.close();
+  }
+
 });
 
-document.addEventListener("selectstart", function(e){
-  e.preventDefault();
-});
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+document.addEventListener("dragstart", e => e.preventDefault());
+
+document.addEventListener("selectstart", e => e.preventDefault());
 
 </script>
 

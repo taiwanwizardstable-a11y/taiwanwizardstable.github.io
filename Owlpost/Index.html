@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 
 <title>Owl Post | Taiwan Wizard's Table</title>
 
@@ -19,6 +20,7 @@
 }
 
 :root {
+
   --gold: #c6a66b;
   --light-gold: #e3c98e;
   --green: #102d29;
@@ -26,13 +28,17 @@
   --red: #54262d;
   --yellow: #906c2d;
   --paper: #ead9b7;
+
 }
 
 body {
+
   margin: 0;
+
   min-height: 100vh;
 
   background:
+
     radial-gradient(
       ellipse at 50% 10%,
       #25342a 0%,
@@ -53,6 +59,7 @@ body {
     serif;
 
   line-height: 1.8;
+
 }
 
 button,
@@ -76,8 +83,11 @@ button {
 button:focus-visible,
 input:focus-visible,
 a:focus-visible {
+
   outline: 2px solid var(--light-gold);
+
   outline-offset: 4px;
+
 }
 
 /* =========================
@@ -85,55 +95,91 @@ a:focus-visible {
 ========================= */
 
 .site-header {
+
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
+
   gap: 20px;
 
   padding: 24px 6%;
 
-  border-bottom: 1px solid rgba(198,166,107,0.25);
-  background: rgba(8,12,12,0.85);
+  border-bottom:
+    1px solid rgba(198,166,107,0.25);
+
+  background:
+    rgba(8,12,12,0.85);
+
 }
 
 .brand {
+
   display: flex;
+
   align-items: center;
+
   gap: 16px;
+
+  min-width: 0;
+
   color: var(--light-gold);
+
 }
 
-.brand-mark {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* 正式 TWT Logo */
 
-  width: 48px;
-  height: 48px;
+.brand-logo {
 
-  border: 1px solid var(--gold);
-  outline: 1px solid rgba(198,166,107,0.35);
-  outline-offset: 4px;
-  border-radius: 50%;
+  display: block;
 
-  font-size: 18px;
+  width: 100px;
+
+  height: 76px;
+
+  object-fit: contain;
+
+  flex-shrink: 0;
+
+  filter:
+
+    drop-shadow(
+      0 0 12px rgba(198,166,107,0.15)
+    );
+
 }
+
+/* Logo 旁邊的英文名稱 */
 
 .brand-name {
+
   font-size: 12px;
+
   letter-spacing: 3px;
+
   text-transform: uppercase;
+
+  line-height: 1.6;
+
 }
 
 .back-home {
+
   color: var(--gold);
+
   font-size: 12px;
+
   letter-spacing: 2px;
+
   white-space: nowrap;
+
 }
 
 .back-home:hover {
+
   color: #fff1cd;
+
 }
 
 /* =========================
@@ -141,75 +187,110 @@ a:focus-visible {
 ========================= */
 
 main {
+
   max-width: 1150px;
+
   margin: auto;
+
   padding: 60px 25px 35px;
+
 }
 
 .heading {
+
   text-align: center;
+
   margin-bottom: 40px;
+
 }
 
 .english-title {
+
   margin: 0;
 
   color: var(--light-gold);
 
-  font-size: clamp(42px, 6vw, 76px);
+  font-size:
+    clamp(42px,6vw,76px);
+
   font-weight: 400;
+
   font-variant: small-caps;
+
   letter-spacing: 8px;
+
   line-height: 1.2;
 
   text-shadow:
+
     0 0 30px rgba(198,166,107,0.2);
+
 }
 
 .chinese-title {
+
   margin: 15px 0 0;
 
   color: #d4b987;
 
   font-size: 25px;
+
   font-weight: 400;
+
   letter-spacing: 8px;
+
 }
 
 .ornament {
+
   display: flex;
+
   align-items: center;
+
   justify-content: center;
+
   gap: 12px;
 
   margin: 24px auto 0;
+
 }
 
 .ornament::before,
 .ornament::after {
+
   content: "";
 
   width: 110px;
+
   height: 1px;
 
   background:
+
     linear-gradient(
       90deg,
       transparent,
       var(--gold)
     );
+
 }
 
 .ornament::after {
+
   transform: rotate(180deg);
+
 }
 
 .ornament span {
+
   width: 7px;
+
   height: 7px;
 
-  border: 1px solid var(--gold);
+  border:
+    1px solid var(--gold);
+
   transform: rotate(45deg);
+
 }
 
 /* =========================
@@ -217,22 +298,32 @@ main {
 ========================= */
 
 .cabinet {
+
   position: relative;
 
   display: grid;
+
   grid-template-columns:
-    minmax(115px, 0.75fr)
-    minmax(280px, 2.3fr)
-    minmax(115px, 0.75fr);
+
+    minmax(115px,0.75fr)
+
+    minmax(280px,2.3fr)
+
+    minmax(115px,0.75fr);
 
   gap: 12px;
+
   padding: 15px;
 
   border: 1px solid #9b7945;
-  outline: 1px solid rgba(155,121,69,0.25);
+
+  outline:
+    1px solid rgba(155,121,69,0.25);
+
   outline-offset: 7px;
 
   background:
+
     linear-gradient(
       90deg,
       #17110c,
@@ -242,151 +333,211 @@ main {
     );
 
   box-shadow:
+
     0 25px 65px rgba(0,0,0,0.6),
+
     inset 0 0 0 5px #0c0c0b;
+
 }
 
 .cabinet-side {
+
   display: grid;
+
   grid-template-rows: 1fr 1fr;
+
   gap: 12px;
+
 }
 
 .drawer {
+
   position: relative;
 
   min-height: 175px;
 
   display: flex;
+
   flex-direction: column;
+
   justify-content: center;
+
   align-items: center;
 
   gap: 24px;
+
   overflow: hidden;
 
   border: 1px solid #9d7d4f;
 
   box-shadow:
+
     inset 0 0 0 5px rgba(0,0,0,0.3),
+
     inset 0 0 20px rgba(0,0,0,0.6),
+
     0 2px 8px rgba(0,0,0,0.5);
+
 }
 
 .drawer::before {
+
   content: "";
+
   position: absolute;
+
   inset: 10px;
 
-  border: 1px solid rgba(183,154,92,0.35);
+  border:
+    1px solid rgba(183,154,92,0.35);
+
   pointer-events: none;
+
 }
 
 /* 墨綠 */
 
 .drawer.green {
+
   background:
+
     linear-gradient(
       135deg,
       #25483b,
       #0e2722 80%
     );
+
 }
 
 /* 軍藍 */
 
 .drawer.blue {
+
   background:
+
     linear-gradient(
       135deg,
       #2f4155,
       #152331 80%
     );
+
 }
 
 /* 深紅 */
 
 .drawer.red {
+
   background:
+
     linear-gradient(
       135deg,
       #703b3e,
       #381b22 80%
     );
+
 }
 
 /* 古金黃 */
 
 .drawer.yellow {
+
   background:
+
     linear-gradient(
       135deg,
       #a47e39,
       #5b421e 80%
     );
+
 }
 
-/* 投信口 */
+/* =========================
+   投信口
+========================= */
 
 .mail-slot {
+
   position: relative;
 
   width: 62%;
+
   height: 10px;
 
   border: 1px solid #c6aa72;
+
   border-radius: 2px;
 
   background: #090b0a;
 
   box-shadow:
+
     0 1px 3px #000,
+
     inset 0 2px 4px #000;
+
 }
 
 .mail-slot::after {
+
   content: "";
+
   position: absolute;
 
   top: 10px;
+
   left: 12%;
 
   width: 76%;
+
   height: 3px;
 
   background: #d7c59c;
+
   opacity: 0.5;
+
 }
 
-/* 古銅把手 */
+/* =========================
+   古銅把手
+========================= */
 
 .drawer-handle {
+
   position: relative;
 
   width: 39px;
+
   height: 21px;
 
   border: 3px solid #b69760;
+
   border-top: none;
-  border-radius: 0 0 18px 18px;
+
+  border-radius:
+    0 0 18px 18px;
 
   box-shadow:
     0 3px 3px rgba(0,0,0,0.5);
+
 }
 
 .drawer-handle::before,
 .drawer-handle::after {
+
   content: "";
+
   position: absolute;
 
   top: -4px;
 
   width: 7px;
+
   height: 7px;
 
   border-radius: 50%;
 
   background:
+
     linear-gradient(
       130deg,
       #f2d69d,
@@ -395,14 +546,19 @@ main {
 
   box-shadow:
     0 1px 3px #000;
+
 }
 
 .drawer-handle::before {
+
   left: -5px;
+
 }
 
 .drawer-handle::after {
+
   right: -5px;
+
 }
 
 /* =========================
@@ -410,13 +566,17 @@ main {
 ========================= */
 
 .counter {
+
   position: relative;
 
   min-width: 0;
 
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
+
   justify-content: center;
 
   padding: 45px 35px 38px;
@@ -426,11 +586,13 @@ main {
   border: 1px solid #b4935e;
 
   background:
+
     radial-gradient(
       ellipse at 50% 12%,
       rgba(49,70,59,0.45),
       transparent 55%
     ),
+
     linear-gradient(
       150deg,
       #142b28,
@@ -439,45 +601,67 @@ main {
     );
 
   box-shadow:
+
     inset 0 0 0 5px #0a1114,
+
     inset 0 0 0 6px rgba(154,123,70,0.25),
+
     inset 0 0 60px rgba(0,0,0,0.5);
+
 }
 
 .counter::before,
 .counter::after {
+
   content: "";
+
   position: absolute;
 
   width: 23px;
+
   height: 23px;
 
-  border: 1px solid var(--gold);
+  border:
+    1px solid var(--gold);
+
   pointer-events: none;
+
 }
 
 .counter::before {
+
   top: 12px;
+
   left: 12px;
 
   border-right: none;
+
   border-bottom: none;
+
 }
 
 .counter::after {
+
   bottom: 12px;
+
   right: 12px;
 
   border-top: none;
+
   border-left: none;
+
 }
 
 #entry {
+
   width: 100%;
 
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
+
 }
 
 /* =========================
@@ -485,17 +669,21 @@ main {
 ========================= */
 
 .envelope {
+
   position: relative;
 
   width: 112px;
+
   height: 72px;
 
   margin: 4px auto 25px;
 
   border: 1px solid #f0d8a1;
+
   border-radius: 3px;
 
   background:
+
     linear-gradient(
       135deg,
       #f0dfb9,
@@ -506,14 +694,19 @@ main {
 
   box-shadow:
     0 8px 18px rgba(0,0,0,0.5);
+
 }
 
 .envelope::before {
+
   content: "";
+
   position: absolute;
+
   inset: 0;
 
   background:
+
     linear-gradient(
       32deg,
       transparent 48%,
@@ -529,20 +722,26 @@ main {
     ) right / 50% 100% no-repeat;
 
   z-index: 1;
+
 }
 
 .envelope::after {
+
   content: "";
+
   position: absolute;
+
   inset: 0;
 
   background:
+
     linear-gradient(
       #e9d4a8,
       #b79a64
     );
 
   clip-path:
+
     polygon(
       0 0,
       100% 0,
@@ -550,30 +749,39 @@ main {
     );
 
   z-index: 2;
+
 }
 
 .wax-seal {
+
   position: absolute;
 
   top: 28px;
+
   left: 50%;
 
   transform: translateX(-50%);
 
   width: 31px;
+
   height: 31px;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
   border: 2px solid #9d4a4c;
+
   border-radius: 50%;
 
   color: #e9b4a0;
+
   font-size: 15px;
 
   background:
+
     radial-gradient(
       circle at 30% 25%,
       #a75e59,
@@ -582,10 +790,13 @@ main {
     );
 
   box-shadow:
+
     0 3px 4px rgba(0,0,0,0.4),
+
     inset 0 0 0 2px #511923;
 
   z-index: 3;
+
 }
 
 /* =========================
@@ -593,14 +804,19 @@ main {
 ========================= */
 
 .intro {
+
   margin: 0 0 26px;
 
   color: #ddd1b7;
 
   font-size: 16px;
+
   font-weight: 400;
+
   letter-spacing: 1.5px;
+
   line-height: 2.2;
+
 }
 
 /* =========================
@@ -608,13 +824,17 @@ main {
 ========================= */
 
 #post-form {
+
   width: 100%;
+
   max-width: 360px;
 
   text-align: left;
+
 }
 
 .password-label {
+
   display: block;
 
   margin-bottom: 8px;
@@ -622,36 +842,50 @@ main {
   color: var(--light-gold);
 
   font-size: 12px;
+
   letter-spacing: 2px;
+
 }
 
 .password-input {
+
   width: 100%;
+
   min-height: 52px;
 
   padding: 12px 15px;
 
   border: 1px solid #8e7750;
+
   border-radius: 0;
 
   background: #070e11;
+
   color: #e9e1cf;
 
   font-size: 16px;
+
   letter-spacing: 2px;
 
   box-shadow:
     inset 0 2px 8px rgba(0,0,0,0.5);
+
 }
 
 .password-input::placeholder {
+
   color: #9c9381;
+
   letter-spacing: 1px;
+
 }
 
 .show-password {
+
   display: flex;
+
   align-items: center;
+
   gap: 8px;
 
   margin: 10px 0 20px;
@@ -659,14 +893,19 @@ main {
   color: #a99b7f;
 
   font-size: 12px;
+
   letter-spacing: 1px;
+
 }
 
 .show-password input {
+
   width: 14px;
+
   height: 14px;
 
   accent-color: #bb9858;
+
 }
 
 /* =========================
@@ -674,15 +913,19 @@ main {
 ========================= */
 
 .submit-button {
+
   width: 100%;
+
   min-height: 52px;
 
   padding: 12px;
 
   border: 1px solid #e2c487;
+
   border-radius: 0;
 
   background:
+
     linear-gradient(
       110deg,
       #e4c687,
@@ -692,18 +935,25 @@ main {
   color: #1d241c;
 
   font-size: 15px;
+
   font-weight: 400;
+
   letter-spacing: 4px;
 
   box-shadow:
+
     inset 0 0 0 3px #71572d,
+
     0 4px 12px rgba(0,0,0,0.3);
 
   transition: 0.3s;
+
 }
 
 .submit-button:hover {
+
   background:
+
     linear-gradient(
       110deg,
       #f2dba7,
@@ -711,11 +961,23 @@ main {
     );
 
   box-shadow:
+
     inset 0 0 0 3px #71572d,
+
     0 0 18px rgba(198,166,107,0.25);
+
+}
+
+.submit-button:disabled {
+
+  opacity: 0.6;
+
+  cursor: wait;
+
 }
 
 .status-message {
+
   min-height: 24px;
 
   margin: 12px 0 0;
@@ -723,17 +985,11 @@ main {
   color: #edb5a7;
 
   font-size: 13px;
+
   text-align: center;
+
   letter-spacing: 1px;
-}
 
-.preview-note {
-  margin: 0;
-
-  color: #a99b7f;
-
-  font-size: 11px;
-  letter-spacing: 1px;
 }
 
 /* =========================
@@ -741,63 +997,85 @@ main {
 ========================= */
 
 #letter-view {
+
   width: 100%;
+
   max-width: 420px;
+
 }
 
 .open-letter {
+
   width: 100%;
 
   padding: 12px;
 
   border: none;
+
   background: transparent;
 
   color: var(--light-gold);
 
   font-size: 15px;
+
   letter-spacing: 3px;
+
 }
 
 #sealed-letter .envelope {
+
   width: 170px;
+
   height: 108px;
 
   margin: 14px auto 25px;
 
   transition: transform 0.3s;
+
 }
 
 #sealed-letter .wax-seal {
+
   top: 41px;
 
   width: 43px;
+
   height: 43px;
 
   font-size: 19px;
+
 }
 
 .open-letter:hover .envelope {
+
   transform: translateY(-5px);
+
 }
 
 .recipient {
+
   color: var(--paper);
 
   font-size: 15px;
+
   letter-spacing: 3px;
+
+  overflow-wrap: anywhere;
+
 }
 
 /* =========================
-   羊皮紙信件
+   羊皮紙私人信件
 ========================= */
 
 .letter-paper {
+
   padding: 30px 25px;
 
   border: 1px solid #ab864e;
 
   background:
+
     linear-gradient(
       120deg,
       #f2e3c3,
@@ -812,57 +1090,98 @@ main {
     0 9px 25px rgba(0,0,0,0.3);
 
   animation: unfold 0.6s ease-out;
+
+  overflow-wrap: anywhere;
+
 }
 
 .letter-paper h2 {
+
   margin: 0 0 20px;
 
   font-size: 22px;
+
   font-weight: 400;
+
   letter-spacing: 3px;
+
 }
 
 .letter-paper p {
+
   margin: 0 0 15px;
 
   font-size: 15px;
+
   font-weight: 400;
+
   letter-spacing: 1px;
+
   line-height: 2.2;
+
+}
+
+/* 保留信件原本的換行與段落 */
+
+.letter-body {
+
+  white-space: pre-wrap;
+
 }
 
 .signature {
+
   margin-top: 25px !important;
+
   text-align: right;
+
 }
 
 .return-button {
+
   margin-top: 25px;
+
   padding: 10px 22px;
 
   border: 1px solid #988054;
 
   background: transparent;
+
   color: var(--light-gold);
 
   font-size: 13px;
+
   letter-spacing: 2px;
+
 }
 
 .return-button:hover {
-  background: rgba(198,166,107,0.1);
+
+  background:
+    rgba(198,166,107,0.1);
+
 }
 
 @keyframes unfold {
+
   from {
+
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+
+    transform:
+      translateY(10px) scale(0.98);
+
   }
 
   to {
+
     opacity: 1;
-    transform: translateY(0) scale(1);
+
+    transform:
+      translateY(0) scale(1);
+
   }
+
 }
 
 /* =========================
@@ -870,6 +1189,7 @@ main {
 ========================= */
 
 footer {
+
   margin-top: 35px;
 
   text-align: center;
@@ -877,7 +1197,9 @@ footer {
   color: #8c7f68;
 
   font-size: 11px;
+
   letter-spacing: 3px;
+
 }
 
 /* =========================
@@ -887,107 +1209,162 @@ footer {
 @media (max-width: 680px) {
 
   .site-header {
+
     padding: 18px;
+
+    gap: 12px;
+
   }
 
   .brand {
+
     gap: 12px;
+
   }
 
-  .brand-mark {
-    width: 35px;
-    height: 35px;
-    font-size: 15px;
+  .brand-logo {
+
+    width: 76px;
+
+    height: 58px;
+
   }
 
   .brand-name {
+
     font-size: 9px;
+
     letter-spacing: 1px;
+
   }
 
   .back-home {
+
     font-size: 10px;
+
     letter-spacing: 1px;
+
   }
 
   main {
+
     padding: 35px 18px 25px;
+
   }
 
   .heading {
+
     margin-bottom: 28px;
+
   }
 
   .english-title {
+
     font-size: 42px;
+
     letter-spacing: 5px;
+
   }
 
   .chinese-title {
+
     font-size: 21px;
+
     letter-spacing: 5px;
+
   }
 
   .cabinet {
+
     grid-template-columns: 1fr 1fr;
 
     gap: 8px;
+
     padding: 9px;
 
     outline-offset: 4px;
+
   }
 
   .counter {
+
     grid-column: 1 / -1;
+
     grid-row: 1;
 
     padding: 35px 20px 28px;
+
   }
 
   .cabinet-side {
+
     grid-template-columns: 1fr 1fr;
+
     grid-template-rows: 1fr;
 
     gap: 8px;
+
   }
 
   .drawer {
+
     min-height: 70px;
+
     gap: 8px;
+
   }
 
   .drawer::before {
+
     inset: 5px;
+
   }
 
   .mail-slot {
+
     height: 6px;
+
   }
 
   .mail-slot::after {
+
     display: none;
+
   }
 
   .drawer-handle {
+
     width: 25px;
+
     height: 13px;
+
     border-width: 2px;
+
   }
 
   .drawer-handle::before,
   .drawer-handle::after {
+
     width: 5px;
+
     height: 5px;
+
   }
 
   .intro {
+
     font-size: 14px;
+
     letter-spacing: 1px;
+
   }
 
   footer {
+
     font-size: 10px;
+
     letter-spacing: 2px;
+
   }
 
 }
@@ -995,8 +1372,11 @@ footer {
 @media (prefers-reduced-motion: reduce) {
 
   * {
+
     animation: none !important;
+
     transition: none !important;
+
   }
 
 }
@@ -1006,26 +1386,35 @@ footer {
 
 <body>
 
-<!-- ======================
+<!-- =========================
      頂部導覽
-======================= -->
+========================= -->
 
 <header class="site-header">
 
-  <a class="brand" href="../home.html">
+  <a
+    class="brand"
+    href="../home.html"
+    aria-label="返回首頁">
 
-    <div class="brand-mark">
-      TWT
-    </div>
+    <img
+      class="brand-logo"
+      src="../images/0DAB6F23-9A90-4699-BD9E-8E87BA903B29.PNG"
+      alt=""
+    >
 
-    <div class="brand-name">
+    <span class="brand-name">
       Taiwan Wizard's Table
-    </div>
+    </span>
 
   </a>
 
-  <a class="back-home" href="../home.html">
+  <a
+    class="back-home"
+    href="../home.html">
+
     ← 返回首頁
+
   </a>
 
 </header>
@@ -1056,21 +1445,29 @@ footer {
 
     <!-- 左側郵務櫃 -->
 
-    <div class="cabinet-side" aria-hidden="true">
+    <div
+      class="cabinet-side"
+      aria-hidden="true">
 
       <div class="drawer green">
+
         <div class="mail-slot"></div>
+
         <div class="drawer-handle"></div>
+
       </div>
 
       <div class="drawer blue">
+
         <div class="mail-slot"></div>
+
         <div class="drawer-handle"></div>
+
       </div>
 
     </div>
 
-    <!-- 中央櫃檯 -->
+    <!-- 中央郵務櫃檯 -->
 
     <div class="counter">
 
@@ -1078,14 +1475,24 @@ footer {
 
       <div id="entry">
 
-        <div class="envelope" aria-hidden="true">
-          <div class="wax-seal">T</div>
+        <div
+          class="envelope"
+          aria-hidden="true">
+
+          <div class="wax-seal">
+            T
+          </div>
+
         </div>
 
         <p class="intro">
+
           有一封信，正等待著它的收件人
+
           <br>
+
           請輸入你的專屬密語，領取信件
+
         </p>
 
         <form id="post-form">
@@ -1093,7 +1500,9 @@ footer {
           <label
             class="password-label"
             for="passphrase">
+
             專屬密語 · Secret Passphrase
+
           </label>
 
           <input
@@ -1122,8 +1531,11 @@ footer {
 
           <button
             class="submit-button"
+            id="submit"
             type="submit">
+
             領取信件
+
           </button>
 
           <p
@@ -1134,10 +1546,6 @@ footer {
           </p>
 
         </form>
-
-        <p class="preview-note">
-          版型預覽 · 測試密語：TWT-DEMO
-        </p>
 
       </div>
 
@@ -1152,43 +1560,46 @@ footer {
             id="open-letter"
             type="button">
 
-            <div class="envelope" aria-hidden="true">
-              <div class="wax-seal">T</div>
+            <div
+              class="envelope"
+              aria-hidden="true">
+
+              <div class="wax-seal">
+                T
+              </div>
+
             </div>
 
             點擊火漆拆封
 
           </button>
 
-          <p class="recipient">
-            致　TWT 的巫師
+          <!-- 自動顯示對應的收件人 -->
+
+          <p
+            class="recipient"
+            id="recipient">
           </p>
 
         </div>
 
-        <!-- 示範信件 -->
+        <!-- 自動載入專屬信件 -->
 
         <article
           class="letter-paper"
           id="letter-paper"
           hidden>
 
-          <h2>
-            致親愛的巫師
-          </h2>
+          <h2 id="letter-title"></h2>
 
-          <p>
-            願這封信，在你平凡的日子裡，
-            帶來一點不平凡的魔法。
+          <p
+            class="letter-body"
+            id="letter-content">
           </p>
 
-          <p>
-            這是一封示範信件，
-            正式私人信件尚未啟用。
-          </p>
-
-          <p class="signature">
-            Taiwan Wizard's Table
+          <p
+            class="signature"
+            id="letter-signature">
           </p>
 
         </article>
@@ -1208,148 +1619,540 @@ footer {
 
     <!-- 右側郵務櫃 -->
 
-    <div class="cabinet-side" aria-hidden="true">
+    <div
+      class="cabinet-side"
+      aria-hidden="true">
 
       <div class="drawer red">
+
         <div class="mail-slot"></div>
+
         <div class="drawer-handle"></div>
+
       </div>
 
       <div class="drawer yellow">
+
         <div class="mail-slot"></div>
+
         <div class="drawer-handle"></div>
+
       </div>
 
     </div>
 
   </section>
 
-  <!-- 頁尾 -->
-
   <footer>
+
     TAIWAN WIZARD'S TABLE · OWL POST
+
   </footer>
 
 </main>
 
-<!-- ======================
-     JavaScript 互動功能
-======================= -->
+
+<!-- =========================
+     私人信件解密與互動系統
+========================= -->
 
 <script>
 
-const input =
-  document.getElementById("passphrase");
+const $ = id =>
+  document.getElementById(id);
 
-const entry =
-  document.getElementById("entry");
+const input = $("passphrase");
 
-const view =
-  document.getElementById("letter-view");
+const entry = $("entry");
 
-const sealed =
-  document.getElementById("sealed-letter");
+const view = $("letter-view");
 
-const paper =
-  document.getElementById("letter-paper");
+const sealed = $("sealed-letter");
 
-const status =
-  document.getElementById("status");
+const paper = $("letter-paper");
 
-const showPassword =
-  document.getElementById("show-password");
+const status = $("status");
 
-const openLetter =
-  document.getElementById("open-letter");
+const showPassword = $("show-password");
 
-const resetButton =
-  document.getElementById("reset");
+const openLetter = $("open-letter");
 
+const resetButton = $("reset");
 
-/* 顯示或隱藏密語 */
+const submit = $("submit");
 
-showPassword.addEventListener("change", function () {
+const encoder = new TextEncoder();
 
-  input.type =
-    this.checked ? "text" : "password";
-
-});
+let unlocked = null;
 
 
-/* 清除錯誤提示 */
+/* =====================================
+   Base64 資料轉換
+===================================== */
 
-input.addEventListener("input", function () {
+const from64 = b64 =>
 
-  status.textContent = "";
+  Uint8Array.from(
 
-});
+    atob(b64),
+
+    c => c.charCodeAt(0)
+
+  );
+
+const to64 = bytes =>
+
+  btoa(String.fromCharCode(...bytes));
 
 
-/* 測試密語驗證
-   目前僅供頁面展示
-   正式私人信件不可使用此驗證方式 */
+/* =====================================
+   由密語產生專屬解密金鑰
+===================================== */
 
-document
-  .getElementById("post-form")
-  .addEventListener("submit", function (event) {
+async function derive(
+  passphrase,
+  salt,
+  iterations
+) {
+
+  const material =
+
+    await crypto.subtle.importKey(
+
+      "raw",
+
+      encoder.encode(passphrase),
+
+      "PBKDF2",
+
+      false,
+
+      ["deriveBits"]
+
+    );
+
+
+  const bits = new Uint8Array(
+
+    await crypto.subtle.deriveBits(
+
+      {
+
+        name: "PBKDF2",
+
+        hash: "SHA-256",
+
+        salt: from64(salt),
+
+        iterations
+
+      },
+
+      material,
+
+      512
+
+    )
+
+  );
+
+
+  const key =
+
+    await crypto.subtle.importKey(
+
+      "raw",
+
+      bits.slice(32),
+
+      {name: "AES-GCM"},
+
+      false,
+
+      ["decrypt"]
+
+    );
+
+
+  return {
+
+    id: to64(bits.slice(0,32)),
+
+    key: key
+
+  };
+
+}
+
+
+/* =====================================
+   顯示或隱藏密語
+===================================== */
+
+showPassword.addEventListener(
+
+  "change",
+
+  function () {
+
+    input.type =
+
+      showPassword.checked
+
+        ? "text"
+
+        : "password";
+
+  }
+
+);
+
+
+/* =====================================
+   清除錯誤提示
+===================================== */
+
+input.addEventListener(
+
+  "input",
+
+  function () {
+
+    status.textContent = "";
+
+  }
+
+);
+
+
+/* =====================================
+   尋找專屬信件
+===================================== */
+
+$("post-form").addEventListener(
+
+  "submit",
+
+  async function(event) {
 
     event.preventDefault();
 
+    if (submit.disabled) return;
+
     const password = input.value.trim();
 
-    if (password !== "TWT-DEMO") {
+    if (!password) return;
+
+
+    /* 必須在 HTTPS 環境執行 */
+
+    if (
+
+      !window.isSecureContext ||
+
+      !window.crypto?.subtle
+
+    ) {
 
       status.textContent =
-        "未找到相符的信件，請確認密語。";
+        "請使用官網的 HTTPS 網址領取信件。";
 
       return;
 
     }
 
-    input.value = "";
-    status.textContent = "";
 
-    entry.hidden = true;
-    view.hidden = false;
-    sealed.hidden = false;
+    submit.disabled = true;
+
+    status.textContent =
+      "正在尋找你的信件⋯";
+
+
+    try {
+
+      /* 讀取加密郵件資料 */
+
+      const response =
+
+        await fetch(
+
+          "./letters.json",
+
+          {cache: "no-store"}
+
+        );
+
+
+      if (!response.ok) {
+
+        throw new Error(
+          "郵務資料無法讀取"
+        );
+
+      }
+
+
+      const mailbox =
+
+        await response.json();
+
+
+      if (
+
+        mailbox.version !== 1 ||
+
+        mailbox.iterations !== 250000 ||
+
+        !mailbox.letters
+
+      ) {
+
+        throw new Error(
+          "郵務資料格式錯誤"
+        );
+
+      }
+
+
+      /* 尋找密語對應的信件 */
+
+      const {id, key} =
+
+        await derive(
+
+          password,
+
+          mailbox.salt,
+
+          mailbox.iterations
+
+        );
+
+
+      if (
+
+        !Object.prototype.hasOwnProperty.call(
+
+          mailbox.letters,
+
+          id
+
+        )
+
+      ) {
+
+        status.textContent =
+
+          "未找到相符的信件，請確認密語。";
+
+        return;
+
+      }
+
+
+      /* 解密專屬信件 */
+
+      const record =
+
+        mailbox.letters[id];
+
+
+      const plaintext =
+
+        await crypto.subtle.decrypt(
+
+          {
+
+            name: "AES-GCM",
+
+            iv: from64(record.iv)
+
+          },
+
+          key,
+
+          from64(record.ciphertext)
+
+        );
+
+
+      unlocked = JSON.parse(
+
+        new TextDecoder().decode(plaintext)
+
+      );
+
+
+      /* 確認信件格式完整 */
+
+      if (
+
+        ![
+          "recipient",
+          "title",
+          "body",
+          "signature"
+        ].every(
+
+          k => typeof unlocked[k] === "string"
+
+        )
+
+      ) {
+
+        throw new Error(
+          "信件資料格式錯誤"
+        );
+
+      }
+
+
+      /* 顯示專屬信封 */
+
+      $("recipient").textContent =
+
+        "致　" + unlocked.recipient;
+
+
+      input.value = "";
+
+      input.type = "password";
+
+      showPassword.checked = false;
+
+      status.textContent = "";
+
+      entry.hidden = true;
+
+      view.hidden = false;
+
+      sealed.hidden = false;
+
+      paper.hidden = true;
+
+      openLetter.focus();
+
+    }
+
+    catch (error) {
+
+      unlocked = null;
+
+      status.textContent =
+
+        "暫時無法領取信件，請稍後再試或聯絡郵務室。";
+
+    }
+
+    finally {
+
+      submit.disabled = false;
+
+    }
+
+  }
+
+);
+
+
+/* =====================================
+   拆開信封
+   顯示該成員專屬內容
+===================================== */
+
+openLetter.addEventListener(
+
+  "click",
+
+  function () {
+
+    if (!unlocked) return;
+
+
+    $("letter-title").textContent =
+
+      unlocked.title;
+
+
+    $("letter-content").textContent =
+
+      unlocked.body;
+
+
+    $("letter-signature").textContent =
+
+      unlocked.signature;
+
+
+    sealed.hidden = true;
+
+    paper.hidden = false;
+
+    resetButton.focus();
+
+  }
+
+);
+
+
+/* =====================================
+   返回郵務室
+   清除目前的私人信件
+===================================== */
+
+resetButton.addEventListener(
+
+  "click",
+
+  function () {
+
+    unlocked = null;
+
+
+    [
+
+      "recipient",
+
+      "letter-title",
+
+      "letter-content",
+
+      "letter-signature"
+
+    ].forEach(
+
+      id => {
+
+        $(id).textContent = "";
+
+      }
+
+    );
+
+
+    view.hidden = true;
+
     paper.hidden = true;
 
-    openLetter.focus();
+    sealed.hidden = false;
 
-});
+    entry.hidden = false;
 
+    showPassword.checked = false;
 
-/* 拆開信封 */
+    input.type = "password";
 
-openLetter.addEventListener("click", function () {
+    input.value = "";
 
-  sealed.hidden = true;
-  paper.hidden = false;
+    status.textContent = "";
 
-  resetButton.focus();
+    input.focus();
 
-});
+  }
 
-
-/* 返回郵務室 */
-
-resetButton.addEventListener("click", function () {
-
-  view.hidden = true;
-  entry.hidden = false;
-
-  showPassword.checked = false;
-  input.type = "password";
-  input.value = "";
-
-  status.textContent = "";
-
-  input.focus();
-
-});
+);
 
 </script>
 
 </body>
 </html>
-

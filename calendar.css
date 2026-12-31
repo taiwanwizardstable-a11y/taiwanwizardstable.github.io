@@ -1,155 +1,737 @@
+
 @charset "UTF-8";
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Noto+Serif+TC:wght@300;400;600&display=swap');
+/* =========================
+   全站統一字型
+========================= */
 
-*{
-  box-sizing:border-box;
-  scroll-behavior:smooth;
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Noto+Serif+TC:wght@300;400;500;600&display=swap');
+
+/* =========================
+   全站基本設定
+========================= */
+
+:root {
+
+  --gold: #c3a46e;
+  --gold-light: #e0c796;
+  --gold-dim: rgba(195,164,110,0.24);
+  --text: #d8c7a7;
+
+  --sidebar-width: 252px;
+
+  --english:
+    "Cinzel",
+    "Baskerville",
+    "Palatino Linotype",
+    Georgia,
+    serif;
+
+  --chinese:
+    "Noto Serif TC",
+    "Songti TC",
+    "Noto Serif CJK TC",
+    "PMingLiU",
+    serif;
+
 }
 
-body{
-  margin:0;
-  background:#050505;
-  color:white;
-  font-family:"Noto Serif TC", serif;
+* {
+
+  box-sizing: border-box;
+
 }
 
-.page{
-  min-height:100vh;
+html {
+
+  min-height: 100%;
+
+  background: #080807;
+
+}
+
+body {
+
+  position: relative;
+
+  isolation: isolate;
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  background: transparent;
+
+  color: var(--text);
+
+  font-family: var(--chinese);
+
+}
+
+/* =========================
+   全站固定藝術壁紙
+========================= */
+
+body::before {
+
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: -1;
+
+  pointer-events: none;
+
   background-image:
-  linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.88)),
-  url("IMG_0580.png");
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  display:flex;
+
+    linear-gradient(
+      rgba(0,0,0,0.12),
+      rgba(0,0,0,0.21)
+    ),
+
+    url("images/All/IMG_1607.png");
+
+  background-size: cover;
+
+  background-position: center;
+
+  background-repeat: no-repeat;
+
 }
 
-.sidebar{
-  width:280px;
-  min-height:100vh;
-  padding:50px 28px;
-  border-right:1px solid rgba(184,148,92,0.2);
-  background:rgba(0,0,0,0.45);
-  backdrop-filter:blur(8px);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
+/* =========================
+   全站統一版面
+========================= */
+
+.page {
+
+  min-height: 100vh;
+
+  display: grid;
+
+  grid-template-columns:
+
+    var(--sidebar-width)
+
+    minmax(0,1fr);
+
+  align-items: start;
+
 }
 
-.logo{
-  width:160px;
-  margin-bottom:60px;
-  filter:drop-shadow(0 0 12px rgba(184,148,92,0.3));
+a {
+
+  color: inherit;
+
+  text-decoration: none;
+
 }
 
-nav{
-  width:100%;
-  display:flex;
-  flex-direction:column;
-  gap:22px;
+a:focus-visible {
+
+  outline: 1px solid var(--gold-light);
+
+  outline-offset: 4px;
+
 }
 
-nav a{
-  color:#b8945c;
-  text-decoration:none;
-  font-family:"Cinzel", serif;
-  font-size:14px;
-  letter-spacing:4px;
-  padding:14px 12px;
-  border-bottom:1px solid rgba(184,148,92,0.18);
-  transition:0.3s;
+/* =========================
+   全站統一側邊導覽
+========================= */
+
+.sidebar {
+
+  position: sticky;
+
+  top: 0;
+
+  min-height: 100vh;
+
+  max-height: 100vh;
+
+  overflow-y: auto;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: stretch;
+
+  padding: 42px 24px 30px;
+
+  background:
+
+    linear-gradient(
+      180deg,
+      rgba(16,15,12,0.95),
+      rgba(6,6,6,0.92)
+    );
+
+  border-right:
+    1px solid var(--gold-dim);
+
+  box-shadow:
+    8px 0 28px rgba(0,0,0,0.20);
+
 }
 
-nav a:hover{
-  color:#e1bf87;
-  padding-left:22px;
-  text-shadow:0 0 16px rgba(184,148,92,0.4);
+/* =========================
+   TWT Logo
+========================= */
+
+.logo-link {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 100%;
+
+  margin: 0 auto 36px;
+
 }
 
-.content{
-  flex:1;
-  min-height:100vh;
-  padding:80px;
+.logo {
+
+  display: block;
+
+  width: 145px;
+
+  max-width: 100%;
+
+  height: auto;
+
+  object-fit: contain;
+
 }
 
-.calendar-section{
-  width:100%;
-  max-width:1200px;
-  margin:auto;
+/* =========================
+   統一導覽連結
+========================= */
+
+.navigation {
+
+  display: grid;
+
+  gap: 0;
+
+  border-top:
+    1px solid var(--gold-dim);
+
 }
 
-.small-title{
-  color:rgba(184,148,92,0.7);
-  font-family:"Cinzel", serif;
-  font-size:13px;
-  letter-spacing:6px;
-  text-transform:uppercase;
+.navigation a {
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  min-height: 55px;
+
+  padding: 13px 21px 13px 12px;
+
+  font-family: var(--english);
+
+  font-size: 13px;
+
+  font-weight: 400;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1.7px;
+
+  line-height: 1.5;
+
+  color: var(--gold);
+
+  border-bottom:
+    1px solid var(--gold-dim);
+
+  transition:
+
+    background 0.22s ease,
+
+    color 0.22s ease;
+
 }
 
-h1{
-  margin:18px 0 30px;
-  color:#d8c39a;
-  font-family:"Cinzel", serif;
-  font-size:52px;
-  letter-spacing:4px;
-  text-shadow:0 0 18px rgba(0,0,0,0.9);
+.navigation a::after {
+
+  content: "";
+
+  position: absolute;
+
+  right: 9px;
+
+  top: 50%;
+
+  width: 5px;
+
+  height: 5px;
+
+  border:
+    1px solid rgba(195,164,110,0.55);
+
+  transform:
+
+    translateY(-50%) rotate(45deg);
+
+  transition:
+
+    background 0.22s ease,
+
+    border-color 0.22s ease;
+
 }
 
-.calendar-intro{
-  color:#b8945c;
-  line-height:2.3;
-  letter-spacing:1px;
-  font-size:15px;
-  margin-bottom:60px;
+.navigation a:hover,
+.navigation a:focus-visible,
+.navigation a[aria-current="page"] {
+
+  color: var(--gold-light);
+
+  background:
+    rgba(195,164,110,0.09);
+
 }
 
-.calendar-box{
-  width:100%;
-  max-width:1000px;
-  border-radius:24px;
-  overflow:hidden;
-  border:1px solid rgba(184,148,92,0.22);
-  background:rgba(0,0,0,0.42);
-  backdrop-filter:blur(8px);
-  box-shadow:0 0 45px rgba(0,0,0,0.42);
+.navigation a:hover::after,
+.navigation a:focus-visible::after,
+.navigation a[aria-current="page"]::after {
+
+  background: var(--gold-light);
+
+  border-color: var(--gold-light);
+
 }
 
-.calendar-box iframe{
-  width:100%;
-  height:700px;
-  border:none;
+/* =========================
+   日曆頁面主要內容
+========================= */
+
+.content {
+
+  min-width: 0;
+
+  min-height: 100vh;
+
+  padding:
+
+    clamp(38px,6vw,85px)
+
+    clamp(22px,5vw,80px);
+
 }
 
-@media (max-width:1000px){
+.calendar-section {
 
-  .page{
-    flex-direction:column;
+  max-width: 790px;
+
+  margin: 0 auto;
+
+  padding:
+
+    clamp(34px,5vw,65px)
+
+    clamp(18px,4vw,55px);
+
+  text-align: center;
+
+  background:
+
+    rgba(5,5,5,0.47);
+
+  border:
+    1px solid var(--gold-dim);
+
+  box-shadow:
+
+    inset 0 0 0 5px rgba(0,0,0,0.16);
+
+}
+
+/* =========================
+   頁面品牌標題
+========================= */
+
+.small-title {
+
+  margin: 0 0 12px;
+
+  color: var(--gold);
+
+  font-family: var(--english);
+
+  font-size: 12px;
+
+  font-weight: 400;
+
+  letter-spacing: 0.2em;
+
+  line-height: 1.7;
+
+}
+
+/* =========================
+   Calendar 標題
+========================= */
+
+.page-title {
+
+  margin: 0;
+
+  color: var(--gold-light);
+
+  font-family: var(--english);
+
+  font-size:
+    clamp(25px,3.2vw,40px);
+
+  font-weight: 400;
+
+  letter-spacing: 0.12em;
+
+  line-height: 1.4;
+
+}
+
+/* =========================
+   古金分隔裝飾
+========================= */
+
+.ornament {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  margin: 26px auto 42px;
+
+}
+
+.ornament::before,
+.ornament::after {
+
+  content: "";
+
+  height: 1px;
+
+  width: min(25%,110px);
+
+  background:
+
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--gold)
+    );
+
+}
+
+.ornament::after {
+
+  transform: rotate(180deg);
+
+}
+
+.ornament span {
+
+  width: 7px;
+
+  height: 7px;
+
+  border:
+    1px solid var(--gold);
+
+  transform: rotate(45deg);
+
+}
+
+/* =========================
+   日曆介紹文字
+========================= */
+
+.calendar-intro {
+
+  margin: 0 0 38px;
+
+  color: var(--text);
+
+  font-family: var(--chinese);
+
+  font-size:
+    clamp(15px,1.7vw,18px);
+
+  font-weight: 400;
+
+  line-height: 2.35;
+
+  letter-spacing: 0.08em;
+
+}
+
+/* =========================
+   古金雙層日曆外框
+========================= */
+
+.calendar-box {
+
+  width: 100%;
+
+  min-width: 0;
+
+  padding: 6px;
+
+  background: #080807;
+
+  border:
+    1px solid var(--gold);
+
+  box-shadow:
+
+    inset 0 0 0 3px
+    rgba(195,164,110,0.12),
+
+    0 8px 25px
+    rgba(0,0,0,0.35);
+
+  overflow: hidden;
+
+}
+
+/* =========================
+   Google Calendar 黑色模式
+
+   將原有白色月曆轉為黑色
+========================= */
+
+.calendar-frame {
+
+  display: block;
+
+  width: 100%;
+
+  height: 650px;
+
+  border:
+    1px solid var(--gold-dim);
+
+  background: #ffffff;
+
+  color-scheme: light;
+
+  filter:
+
+    invert(1)
+
+    hue-rotate(180deg);
+
+}
+
+/* =========================
+   全站統一手機版
+
+   僅760px以下切換頂部導覽
+========================= */
+
+@media (max-width:760px) {
+
+  .page {
+
+    display: block;
+
   }
 
-  .sidebar{
-    width:100%;
-    min-height:auto;
-    border-right:none;
-    border-bottom:1px solid rgba(184,148,92,0.2);
+  .sidebar {
+
+    position: relative;
+
+    min-height: auto;
+
+    max-height: none;
+
+    overflow-y: visible;
+
+    padding: 24px 20px 20px;
+
+    border-right: 0;
+
+    border-bottom:
+      1px solid var(--gold-dim);
+
   }
 
-  nav{
-    flex-direction:row;
-    flex-wrap:wrap;
-    justify-content:center;
+  .logo-link {
+
+    margin-bottom: 20px;
+
   }
 
-  .content{
-    padding:40px 24px;
+  .logo {
+
+    width: 100px;
+
   }
 
-  h1{
-    font-size:40px;
+  .navigation {
+
+    grid-template-columns:
+
+      repeat(2,minmax(0,1fr));
+
   }
 
-  .calendar-box iframe{
-    height:600px;
+  .navigation a {
+
+    min-height: 47px;
+
+    font-size: 12px;
+
+    letter-spacing: 1.2px;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 10px 17px;
+
+  }
+
+  .navigation a:nth-child(odd) {
+
+    border-right:
+      1px solid var(--gold-dim);
+
+  }
+
+  .navigation a::after {
+
+    display: none;
+
+  }
+
+  .navigation a:last-child {
+
+    grid-column: 1 / -1;
+
+    border-right: none;
+
+  }
+
+  /* 手機主要內容 */
+
+  .content {
+
+    min-height: auto;
+
+    padding: 25px 16px 35px;
+
+  }
+
+  .calendar-section {
+
+    padding: 32px 12px;
+
+  }
+
+  .small-title {
+
+    font-size: 10px;
+
+  }
+
+  .page-title {
+
+    font-size: 25px;
+
+    letter-spacing: 0.08em;
+
+  }
+
+  .ornament {
+
+    margin: 20px auto 28px;
+
+  }
+
+  .calendar-intro {
+
+    font-size: 15px;
+
+    line-height: 2.15;
+
+    letter-spacing: 0.045em;
+
+    margin-bottom: 30px;
+
+  }
+
+  .calendar-intro br {
+
+    display: none;
+
+  }
+
+  /* 手機日期月曆 */
+
+  .calendar-box {
+
+    padding: 3px;
+
+  }
+
+  .calendar-frame {
+
+    height: 600px;
+
+  }
+
+}
+
+/* =========================
+   小型手機
+========================= */
+
+@media (max-width:360px) {
+
+  .navigation a {
+
+    font-size: 11px;
+
+    letter-spacing: 0.8px;
+
+  }
+
+  .calendar-intro {
+
+    font-size: 14px;
+
+    letter-spacing: 0;
+
+  }
+
+}
+
+/* =========================
+   減少動態效果
+========================= */
+
+@media (prefers-reduced-motion:reduce) {
+
+  * {
+
+    transition: none !important;
+
   }
 
 }

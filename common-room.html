@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 
 <html lang="zh-Hant">
@@ -6,11 +7,12 @@
 
   <meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
   <title>Common Room | Taiwan Wizard's Table</title>
 
-  <link rel="stylesheet" href="common-room.css">
+  <link rel="stylesheet" href="common-room.css?v=20261231-v1">
 
 </head>
 
@@ -20,25 +22,38 @@
 
   <aside class="sidebar">
 
-    <a href="home.html">
+    <a class="logo-link"
+       href="home.html"
+       aria-label="返回首頁">
 
       <img
         class="logo"
-        src="https://i.ibb.co/DDqZVRrd/A6-FD1-A22-C056-4815-A460-02-B004988-C34.png"
-        alt="Taiwan Wizard's Table Logo"
+        src="images/0DAB6F23-9A90-4699-BD9E-8E87BA903B29.PNG"
+        alt="Taiwan Wizard's Table"
       >
 
     </a>
 
-    <nav>
+    <nav class="navigation" aria-label="主選單">
 
       <a href="founder.html">Founder</a>
+
       <a href="members.html">Members</a>
+
       <a href="gatherings.html">Gatherings</a>
-      <a href="common-room.html">Common Room</a>
-       <a href="tracks.html">Tracks</a>
+
+      <a href="common-room.html" aria-current="page">
+        Common Room
+      </a>
+
+      <a href="Owlpost/Index.html">Owl Post</a>
+
+      <a href="tracks.html">Tracks</a>
+
       <a href="house-cup.html">House Cup</a>
+
       <a href="calendar.html">Calendar</a>
+
       <a href="joinus.html">Join Us</a>
 
     </nav>
@@ -53,160 +68,183 @@
         Taiwan Wizard's Table
       </p>
 
-      <h1>
+      <h1 class="page-title">
         Common Room
       </h1>
 
-      <p class="memories-intro">
+      <div class="ornament" aria-hidden="true">
 
-       有些旅程始於一封訊息、一場展覽、一頓晚餐
-        或幾位巫師臨時決定展開的小小冒險<br><br>
+        <span></span>
 
-        這裡收藏著交誼廳成員們在各個角落留下的足跡與故事
+      </div>
 
-      </p>
+      <div class="memories-intro">
 
-    <div class="common-room-list">
+        <p>
+          有些旅程始於一封訊息、一場展覽、一頓晚餐<br>
+          或幾位巫師臨時決定展開的小小冒險
+        </p>
 
+        <p>
+          這裡收藏著交誼廳成員們在各個角落留下的足跡與故事
+        </p>
 
-      <a href="common-room-20260821.html" class="common-room-card">
+      </div>
 
-  <span class="entry-label">
+      <!-- 年度活動紀事 -->
 
-    Common Room Note
+      <div class="archive-header">
 
-  </span>
+        <h2>2026</h2>
 
-  <span class="entry-date">
+        <span>Common Room Notes</span>
 
-    2026.8.21-22
+      </div>
 
-  </span>
+      <div class="common-room-list">
 
-  <span class="entry-arrow">
+        <!-- 8月21日至22日 -->
 
-    View Entry →
+        <a href="common-room-20260821.html"
+           class="common-room-card"
+           aria-label="查看 2026 年 8 月 21 至 22 日的活動紀錄">
 
-  </span>
+          <div class="entry-details">
 
-</a>
-      
+            <span class="entry-label">
+              Common Room Note
+            </span>
 
-<a href="common-room-20260719.html" class="common-room-card">
+            <span class="entry-date">
+              <time datetime="2026-08-21">2026.8.21</time>–<time datetime="2026-08-22">22</time>
+            </span>
 
-  <span class="entry-label">
+          </div>
 
-    Common Room Note
+          <span class="entry-arrow">
+            View Entry <span aria-hidden="true">→</span>
+          </span>
 
-  </span>
+        </a>
 
-  <span class="entry-date">
+        <!-- 7月19日 -->
 
-    2026.7.19
+        <a href="common-room-20260719.html"
+           class="common-room-card"
+           aria-label="查看 2026 年 7 月 19 日的活動紀錄">
 
-  </span>
+          <div class="entry-details">
 
-  <span class="entry-arrow">
+            <span class="entry-label">
+              Common Room Note
+            </span>
 
-    View Entry →
+            <time class="entry-date" datetime="2026-07-19">
+              2026.7.19
+            </time>
 
-  </span>
+          </div>
 
-</a>
-      
+          <span class="entry-arrow">
+            View Entry <span aria-hidden="true">→</span>
+          </span>
 
-      
+        </a>
 
+        <!-- 7月18日 -->
 
-<a href="common-room-20260718.html" class="common-room-card">
+        <a href="common-room-20260718.html"
+           class="common-room-card"
+           aria-label="查看 2026 年 7 月 18 日的活動紀錄">
 
-  <span class="entry-label">
+          <div class="entry-details">
 
-    Common Room Note
+            <span class="entry-label">
+              Common Room Note
+            </span>
 
-  </span>
+            <time class="entry-date" datetime="2026-07-18">
+              2026.7.18
+            </time>
 
-  <span class="entry-date">
+          </div>
 
-    2026.7.18
+          <span class="entry-arrow">
+            View Entry <span aria-hidden="true">→</span>
+          </span>
 
-  </span>
+        </a>
 
-  <span class="entry-arrow">
+        <!-- 7月4日 -->
 
-    View Entry →
+        <a href="common-room-20260704.html"
+           class="common-room-card"
+           aria-label="查看 2026 年 7 月 4 日的活動紀錄">
 
-  </span>
+          <div class="entry-details">
 
-</a>
+            <span class="entry-label">
+              Common Room Note
+            </span>
 
+            <time class="entry-date" datetime="2026-07-04">
+              2026.7.4
+            </time>
 
+          </div>
 
-      
-<a href="common-room-20260704.html" class="common-room-card">
+          <span class="entry-arrow">
+            View Entry <span aria-hidden="true">→</span>
+          </span>
 
-  <span class="entry-label">
+        </a>
 
-    Common Room Note
+        <!-- 6月21日 -->
 
-  </span>
+        <a href="common-room-20260621.html"
+           class="common-room-card"
+           aria-label="查看 2026 年 6 月 21 日的活動紀錄">
 
-  <span class="entry-date">
+          <div class="entry-details">
 
-    2026.7.4
+            <span class="entry-label">
+              Common Room Note
+            </span>
 
-  </span>
+            <time class="entry-date" datetime="2026-06-21">
+              2026.6.21
+            </time>
 
-  <span class="entry-arrow">
+          </div>
 
-    View Entry →
+          <span class="entry-arrow">
+            View Entry <span aria-hidden="true">→</span>
+          </span>
 
-  </span>
+        </a>
 
-</a>
+        <!-- 5月30日 -->
 
-        <a href="common-room-20260621.html" class="common-room-card">
+        <a href="common-room-20260530.html"
+           class="common-room-card"
+           aria-label="查看 2026 年 5 月 30 日的活動紀錄">
 
-    <span class="entry-label">
+          <div class="entry-details">
 
-      Common Room Note
+            <span class="entry-label">
+              Common Room Note
+            </span>
 
-    </span>
+            <time class="entry-date" datetime="2026-05-30">
+              2026.5.30
+            </time>
 
-    <span class="entry-date">
+          </div>
 
-      2026.6.21
+          <span class="entry-arrow">
+            View Entry <span aria-hidden="true">→</span>
+          </span>
 
-    </span>
-
-    <span class="entry-arrow">
-
-      View Entry →
-
-    </span>
-
-  </a>
-      
-
-      
-  <a href="common-room-20260530.html" class="common-room-card">
-
-    <span class="entry-label">
-      Common Room Note
-    </span>
-
-    <span class="entry-date">
-      2026.5.30
-    </span>
-
-    <span class="entry-arrow">
-      View Entry →
-    </span>
-
-  </a>
-      
-
-</div>
         </a>
 
       </div>
@@ -220,11 +258,15 @@
 <script>
 
 document.addEventListener("contextmenu", function(e){
+
   e.preventDefault();
+
 });
 
 document.addEventListener("dragstart", function(e){
+
   e.preventDefault();
+
 });
 
 </script>

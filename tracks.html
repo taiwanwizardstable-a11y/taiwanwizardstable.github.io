@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-
 <html lang="zh-Hant">
 
 <head>
 
   <meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
   <title>Tracks | Taiwan Wizard's Table</title>
 
-  <link rel="stylesheet" href="tracks.css">
+  <link rel="stylesheet"
+        href="tracks.css?v=20261231-v2">
 
 </head>
 
@@ -18,28 +19,48 @@
 
 <div class="page">
 
+  <!-- 全站統一導覽列 -->
+
   <aside class="sidebar">
 
-    <a href="home.html">
-      <img 
-        class="logo" 
-        src="https://i.ibb.co/DDqZVRrd/A6-FD1-A22-C056-4815-A460-02-B004988-C34.png"
+    <a class="logo-link"
+       href="home.html"
+       aria-label="返回首頁">
+
+      <img
+        class="logo"
+        src="images/0DAB6F23-9A90-4699-BD9E-8E87BA903B29.PNG"
         alt="Taiwan Wizard's Table Logo"
       >
+
     </a>
 
-    <nav>
+    <nav class="navigation" aria-label="主選單">
+
       <a href="founder.html">Founder</a>
+
       <a href="members.html">Members</a>
+
       <a href="gatherings.html">Gatherings</a>
+
       <a href="common-room.html">Common Room</a>
-      <a href="tracks.html">Tracks</a>
+
+      <a href="Owlpost/Index.html">Owl Post</a>
+
+      <a href="tracks.html"
+         aria-current="page">Tracks</a>
+
       <a href="house-cup.html">House Cup</a>
+
       <a href="calendar.html">Calendar</a>
+
       <a href="joinus.html">Join Us</a>
+
     </nav>
 
   </aside>
+
+  <!-- 主要內容 -->
 
   <main class="content">
 
@@ -49,118 +70,131 @@
         Taiwan Wizard's Table
       </p>
 
-      <h1>
+      <h1 class="page-title">
         Tracks
       </h1>
 
+      <div class="ornament" aria-hidden="true">
+        <span></span>
+      </div>
+
       <p class="intro">
+
         巫師們的足跡散落於臺灣各地。<br>
-        有些地方已被金色光點記錄，有些地方仍等待第一頁故事被寫下。
+        點亮的地方，藏著我們曾經相遇的故事。
+
       </p>
 
-      <div class="legend">
+      <!-- 地圖圖例 -->
 
-        <div class="legend-item">
-          <span class="legend-dot recorded"></span>
-          <p>Recorded Footprint</p>
+      <div class="map-legend">
+
+        <span>
+          <i class="swatch on"></i>
+          已留下足跡
+        </span>
+
+        <span>
+          <i class="swatch"></i>
+          尚未登錄
+        </span>
+
+        <span>
+          <i class="legend-star">★</i>
+          正式聚會
+        </span>
+
+      </div>
+
+      <!-- =========================
+           原始羊皮紙地圖
+           請勿改動圖片比例
+      ========================= -->
+
+      <div class="map-frame">
+
+        <div class="map-art">
+
+          <img
+            class="taiwan-map"
+            src="B401AA29-BB83-4EFF-B785-68D8D4C1E062.png"
+            width="1036"
+            height="1518"
+            alt="TWT 臺灣羊皮紙足跡地圖"
+          >
+
+          <!-- 透明互動區塊 -->
+
+          <svg
+            class="map-overlay"
+            viewBox="0 0 1036 1518"
+            preserveAspectRatio="none"
+            aria-label="選擇地圖區塊">
+
+            <defs>
+
+              <filter
+                id="map-glow"
+                x="-45%"
+                y="-45%"
+                width="190%"
+                height="190%">
+
+                <feGaussianBlur
+                  stdDeviation="4"
+                  result="blur"
+                />
+
+                <feMerge>
+
+                  <feMergeNode in="blur"/>
+
+                  <feMergeNode in="SourceGraphic"/>
+
+                </feMerge>
+
+              </filter>
+
+            </defs>
+
+            <g id="map-regions"></g>
+
+            <g
+              id="map-stars"
+              aria-hidden="true">
+            </g>
+
+          </svg>
+
         </div>
-
-        <div class="legend-item">
-          <span class="legend-star">★</span>
-          <p>Major Gathering</p>
-        </div>
-
-      
 
       </div>
 
-      <div class="map-wrapper">
+      <!-- 已探索縣市快捷列 -->
 
-        <img
-          class="taiwan-map"
-          src="B401AA29-BB83-4EFF-B785-68D8D4C1E062.png"
-          alt="Taiwan Wizarding Tracks Map"
-        >
-
-        <!-- =========================
-        已發生的一般活動：金色發光點
-        ========================== -->
-
-        <a href="common-room-20260530.html" class="map-pin recorded-pin taipei-event-01">
-          <span class="pin-label">
-            Common Room<br>
-            2026.5.30
-            </span>
-        </a>
-
-        <a href="common-room-20260621.html" class="map-pin recorded-pin kaohsiung-event-01">
-  <span class="pin-label">
-    Common Room<br>
-    2026.6.21
-  </span>
-</a>
-
-           <a href="common-room-20260704.html" class="map-pin recorded-pin taipei-event-02">
-  <span class="pin-label">
-    Common Room<br>
-    2026.7.4
-  </span>
-</a>
-
-
-        <a href="common-room-20260718.html" class="map-pin recorded-pin taichung-event-01">
-  <span class="pin-label">
-    Common Room<br>
-    2026.7.18
-  </span>
-</a>
-
-
-<a href="common-room-20260719.html" class="map-pin recorded-pin taichung-event-02">
-  <span class="pin-label">
-    Common Room<br>
-    2026.7.19
-  </span>
-</a>
-
-        
-<a href="common-room-20260821.html" class="map-pin recorded-pin kaohsiung-event-02">
-  <span class="pin-label">
-    Common Room<br>
-    2026.8.21–8.22
-  </span>
-</a>
-
-        
-
-        <!-- =========================
-        特殊大型活動：星型標記
-        ========================== -->
-
-        <a href="first-gathering.html" class="map-pin major-pin taipei-gathering-01">
-          <span class="pin-label">
-            First Gathering<br>
-            2026.3.21
-          </span>
-        </a>
-
-        <a href="second-gathering.html" class="map-pin major-pin tainan-gathering-01">
-          <span class="pin-label">
-            Second Gathering<br>
-            2026.10.24
-          </span>
-        </a>
-
-        <!-- =========================
-        未曾舉辦活動：淡灰色魔法印記
-        之後有活動時，把 unexplored-pin 改成 recorded-pin 或 major-pin，
-        href 改成活動頁連結即可。
-        ========================== -->
-
-      
-        
-
+      <div
+        class="region-choices"
+        aria-label="已登錄縣市">
       </div>
+
+      <!-- 縣市活動名錄 -->
+
+      <section
+        class="register"
+        id="register"
+        aria-live="polite">
+
+        <h2>Footprint Register</h2>
+
+        <p class="subtitle">
+          選擇一個地圖區塊，翻閱那裡的足跡。
+        </p>
+
+      </section>
+
+      <noscript>
+        請啟用 JavaScript 以查看地圖與活動紀錄。
+      </noscript>
 
     </section>
 
@@ -168,18 +202,137 @@
 
 </div>
 
+
+<!-- =====================================
+     TWT 足跡活動設定
+
+     未來新增活動只需要修改這裡
+
+     格式：
+     日期、活動名稱、頁面路徑、是否正式聚會
+
+     false = 日常活動
+     true  = 正式聚會，顯示金色星星
+===================================== -->
+
+<script>
+
+const TRACKS_EVENTS = {
+
+  /* 臺北 */
+
+  taipei: [
+
+    [
+      "2026.07.04",
+      "Common Room",
+      "common-room-20260704.html",
+      false
+    ],
+
+    [
+      "2026.05.30",
+      "Common Room",
+      "common-room-20260530.html",
+      false
+    ],
+
+    [
+      "2026.03.21",
+      "First Gathering",
+      "first-gathering.html",
+      true
+    ]
+
+  ],
+
+  /* 臺中 */
+
+  taichung: [
+
+    [
+      "2026.07.19",
+      "Common Room",
+      "common-room-20260719.html",
+      false
+    ],
+
+    [
+      "2026.07.18",
+      "Common Room",
+      "common-room-20260718.html",
+      false
+    ]
+
+  ],
+
+  /* 臺南 */
+
+  tainan: [
+
+    [
+      "2026.10.24–25",
+      "Second Gathering",
+      "second-gathering.html",
+      true
+    ]
+
+  ],
+
+  /* 高雄 */
+
+  kaohsiung: [
+
+    [
+      "2026.08.21–22",
+      "Common Room",
+      "common-room-20260821.html",
+      false
+    ],
+
+    [
+      "2026.06.21",
+      "Common Room",
+      "common-room-20260621.html",
+      false
+    ]
+
+  ]
+
+};
+
+</script>
+
+
+<!-- =====================================
+     地圖區塊座標與互動程式
+     請勿自行修改座標
+===================================== -->
+
+<script src="tracks-map.js?v=20261231-v1"></script>
+
+
+<!-- 圖片基本保護 -->
+
 <script>
 
 document.addEventListener("contextmenu", function(e){
-  e.preventDefault();
+
+  if(e.target.closest(".map-art")){
+    e.preventDefault();
+  }
+
 });
 
 document.addEventListener("dragstart", function(e){
-  e.preventDefault();
+
+  if(e.target.closest(".map-art")){
+    e.preventDefault();
+  }
+
 });
 
 </script>
 
 </body>
-
 </html>

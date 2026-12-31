@@ -1116,5 +1116,58 @@ a:focus-visible {
     transition: none !important;
 
   }
+/* =========================
+   四學院徽章尺寸校正
+========================= */
+
+.badge-frame {
+
+  overflow: hidden;
+
+}
+
+.group-badge {
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  transform-origin: center;
+
+}
+
+/* 史萊哲林 */
+
+.serpents .group-badge {
+
+  transform: scale(1.85);
+
+}
+
+/* 葛來分多 */
+
+.lions .group-badge {
+
+  transform: scale(1.5);
+
+}
+
+/* 雷文克勞 */
+
+.eagles .group-badge {
+
+  transform: scale(1);
+
+}
+
+/* 赫夫帕夫 */
+
+.badgers .group-badge {
+
+  transform: scale(1.65);
+
+}
+   
 
 }

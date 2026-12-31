@@ -4,138 +4,312 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap');
 
 /* =========================
-   基本設定
+   全站統一色彩與字型
 ========================= */
 
-*{
-  box-sizing:border-box;
-  scroll-behavior:smooth;
+:root {
+
+  --gold: #c3a46e;
+  --gold-light: #e0c796;
+  --gold-dim: rgba(195,164,110,0.24);
+  --text: #d8c7a7;
+
+  --sidebar-width: 252px;
+
+  --english:
+    "Cinzel",
+    "Baskerville",
+    "Palatino Linotype",
+    Georgia,
+    serif;
+
+  --chinese:
+    "Noto Serif TC",
+    "Songti TC",
+    "Noto Serif CJK TC",
+    "PMingLiU",
+    serif;
+
 }
 
-body{
-  margin:0;
-  background:#050505;
-  color:white;
-  font-family:"Noto Serif TC",serif;
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
-.page{
-  min-height:100vh;
+html {
+  min-height: 100%;
+  background: #080807;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-height: 100vh;
+  background: transparent;
+  color: white;
+  font-family: var(--chinese);
+}
+
+/* =========================
+   全站固定藝術壁紙
+========================= */
+
+body::before {
+
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
 
   background-image:
+
     linear-gradient(
-      rgba(0,0,0,0.55),
-      rgba(0,0,0,0.88)
+      rgba(0,0,0,0.12),
+      rgba(0,0,0,0.21)
     ),
-    url("IMG_0580.png");
 
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
+    url("images/All/IMG_1607.png");
 
-  display:flex;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+}
+
+.page {
+
+  min-height: 100vh;
+
+  display: flex;
+
+  background: transparent;
+
+}
+
+.sidebar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sidebar a:focus-visible {
+  outline: 1px solid var(--gold-light);
+  outline-offset: 4px;
 }
 
 /* =========================
-   左側導覽列
+   全站統一側邊導覽
 ========================= */
 
-.sidebar{
-  width:280px;
-  min-height:100vh;
-  padding:50px 28px;
+.sidebar {
 
-  border-right:1px solid rgba(184,148,92,0.2);
+  position: sticky;
+  top: 0;
 
-  background:rgba(0,0,0,0.45);
-  backdrop-filter:blur(8px);
+  flex: 0 0 var(--sidebar-width);
+  width: var(--sidebar-width);
 
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-}
+  align-self: flex-start;
 
-.logo{
-  width:160px;
-  margin-bottom:60px;
+  min-height: 100vh;
+  max-height: 100vh;
 
-  filter:drop-shadow(
-    0 0 12px rgba(184,148,92,0.3)
-  );
-}
+  overflow-y: auto;
 
-nav{
-  width:100%;
-  display:flex;
-  flex-direction:column;
-  gap:22px;
-}
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 
-nav a{
-  color:#b8945c;
-  text-decoration:none;
+  padding: 42px 24px 30px;
 
-  font-family:"Cinzel",serif;
-  font-size:14px;
-  letter-spacing:4px;
+  background:
 
-  padding:14px 12px;
+    linear-gradient(
+      180deg,
+      rgba(16,15,12,0.95),
+      rgba(6,6,6,0.92)
+    );
 
-  border-bottom:1px solid rgba(184,148,92,0.18);
+  border-right:
+    1px solid var(--gold-dim);
 
-  transition:0.3s;
-}
+  box-shadow:
+    8px 0 28px rgba(0,0,0,0.20);
 
-nav a:hover{
-  color:#e1bf87;
-  padding-left:22px;
-
-  text-shadow:0 0 16px rgba(184,148,92,0.4);
 }
 
 /* =========================
-   主要內容
+   TWT Logo
 ========================= */
 
-.content{
-  flex:1;
-  min-width:0;
-  min-height:100vh;
-  padding:80px;
+.logo-link {
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  margin: 0 auto 36px;
+
 }
 
-.gathering-section{
-  width:100%;
-  max-width:1400px;
-  margin:auto;
+.logo {
 
-  box-shadow:0 25px 80px rgba(0,0,0,0.55);
+  display: block;
+
+  width: 145px;
+  max-width: 100%;
+  height: auto;
+
+  object-fit: contain;
+
+}
+
+/* =========================
+   統一導覽連結
+========================= */
+
+.navigation {
+
+  display: grid;
+
+  gap: 0;
+
+  border-top:
+    1px solid var(--gold-dim);
+
+}
+
+.navigation a {
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 55px;
+
+  padding: 13px 21px 13px 12px;
+
+  font-family: var(--english);
+
+  font-size: 13px;
+  font-weight: 400;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1.7px;
+  line-height: 1.5;
+
+  color: var(--gold);
+
+  border-bottom:
+    1px solid var(--gold-dim);
+
+  transition:
+    background 0.22s ease,
+    color 0.22s ease;
+
+}
+
+.navigation a::after {
+
+  content: "";
+
+  position: absolute;
+
+  right: 9px;
+  top: 50%;
+
+  width: 5px;
+  height: 5px;
+
+  border:
+    1px solid rgba(195,164,110,0.55);
+
+  transform:
+    translateY(-50%) rotate(45deg);
+
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease;
+
+}
+
+.navigation a:hover,
+.navigation a:focus-visible,
+.navigation a[aria-current="true"] {
+
+  color: var(--gold-light);
+
+  background:
+    rgba(195,164,110,0.09);
+
+}
+
+.navigation a:hover::after,
+.navigation a:focus-visible::after,
+.navigation a[aria-current="true"]::after {
+
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+
+}
+
+/* =========================
+   原本主要內容
+========================= */
+
+.content {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 80px;
+}
+
+.gathering-section {
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+
+  box-shadow:
+    0 25px 80px rgba(0,0,0,0.55);
 }
 
 /* =========================
    魔法故事書封面
+   完整保留原始設計
 ========================= */
 
-.storybook-cover{
-  position:relative;
-  overflow:hidden;
+.storybook-cover {
 
-  min-height:620px;
-  padding:110px 55px 95px;
+  position: relative;
+  overflow: hidden;
 
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
+  min-height: 620px;
+  padding: 110px 55px 95px;
 
-  text-align:center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
 
   background:
+
     radial-gradient(
       ellipse at 50% 40%,
       rgba(55,65,83,0.55),
       transparent 70%
     ),
+
     linear-gradient(
       145deg,
       #172338 0%,
@@ -143,44 +317,43 @@ nav a:hover{
       #080e19 100%
     );
 
-  border:1px solid rgba(184,148,92,0.5);
-  color:#e9d9b9;
+  border: 1px solid rgba(184,148,92,0.5);
+
+  color: #e9d9b9;
+
 }
 
-.storybook-cover::before{
-  content:"";
-  position:absolute;
-  inset:18px;
-
-  border:1px solid rgba(194,157,96,0.5);
-  pointer-events:none;
+.storybook-cover::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(194,157,96,0.5);
+  pointer-events: none;
 }
 
-.storybook-cover::after{
-  content:"";
-  position:absolute;
-  inset:25px;
-
-  border:1px solid rgba(194,157,96,0.15);
-  pointer-events:none;
+.storybook-cover::after {
+  content: "";
+  position: absolute;
+  inset: 25px;
+  border: 1px solid rgba(194,157,96,0.15);
+  pointer-events: none;
 }
 
-.cover-ornament{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:18px;
-
-  margin-bottom:42px;
-  color:#c4a46d;
+.cover-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 42px;
+  color: #c4a46d;
 }
 
-.ornament-line{
-  display:block;
-  width:75px;
-  height:1px;
+.ornament-line {
+  display: block;
+  width: 75px;
+  height: 1px;
 
-  background:linear-gradient(
+  background: linear-gradient(
     90deg,
     transparent,
     #b8945c,
@@ -188,53 +361,48 @@ nav a:hover{
   );
 }
 
-.ornament-symbol{
-  font-size:21px;
+.ornament-symbol {
+  font-size: 21px;
 }
 
-.small-title{
-  margin:0 0 30px;
-  color:#c4a46d;
-
-  font-family:"Cinzel",serif;
-  font-size:12px;
-  letter-spacing:5px;
-  text-transform:uppercase;
+.small-title {
+  margin: 0 0 30px;
+  color: #c4a46d;
+  font-family: "Cinzel",serif;
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
 }
 
-.edition-label{
-  margin:0 0 18px;
-  color:#e2d2b0;
-
-  font-family:"Cinzel",serif;
-  font-size:13px;
-  letter-spacing:5px;
+.edition-label {
+  margin: 0 0 18px;
+  color: #e2d2b0;
+  font-family: "Cinzel",serif;
+  font-size: 13px;
+  letter-spacing: 5px;
 }
 
-.storybook-cover h1{
-  margin:0;
-  color:#e9d9b9;
-
-  font-family:"Cinzel",serif;
-  font-size:clamp(30px,4vw,56px);
-  font-weight:500;
-
-  letter-spacing:3px;
-  line-height:1.5;
-
-  text-shadow:0 3px 18px rgba(0,0,0,0.65);
+.storybook-cover h1 {
+  margin: 0;
+  color: #e9d9b9;
+  font-family: "Cinzel",serif;
+  font-size: clamp(30px,4vw,56px);
+  font-weight: 500;
+  letter-spacing: 3px;
+  line-height: 1.5;
+  text-shadow: 0 3px 18px rgba(0,0,0,0.65);
 }
 
-.storybook-cover h1 span{
-  display:block;
+.storybook-cover h1 span {
+  display: block;
 }
 
-.cover-divider{
-  width:145px;
-  height:1px;
-  margin:32px auto;
+.cover-divider {
+  width: 145px;
+  height: 1px;
+  margin: 32px auto;
 
-  background:linear-gradient(
+  background: linear-gradient(
     90deg,
     transparent,
     #c4a46d,
@@ -242,50 +410,51 @@ nav a:hover{
   );
 }
 
-.gathering-subtitle{
-  margin:0;
-  color:#c4a46d;
-
-  font-family:"Cinzel",serif;
-  font-size:13px;
-  letter-spacing:4px;
+.gathering-subtitle {
+  margin: 0;
+  color: #c4a46d;
+  font-family: "Cinzel",serif;
+  font-size: 13px;
+  letter-spacing: 4px;
 }
 
-.cover-quote{
-  margin:65px 0 0;
-  color:rgba(233,217,185,0.75);
-
-  font-family:"Cinzel",serif;
-  font-size:14px;
-  font-style:italic;
-
-  letter-spacing:1px;
-  line-height:2.2;
+.cover-quote {
+  margin: 65px 0 0;
+  color: rgba(233,217,185,0.75);
+  font-family: "Cinzel",serif;
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: 1px;
+  line-height: 2.2;
 }
 
-.cover-bottom-ornament{
-  margin-top:35px;
-  color:#b8945c;
-  font-size:17px;
-  letter-spacing:8px;
+.cover-bottom-ornament {
+  margin-top: 35px;
+  color: #b8945c;
+  font-size: 17px;
+  letter-spacing: 8px;
 }
 
 /* =========================
    羊皮紙內頁
+   完整保留原始設計
 ========================= */
 
-.storybook-pages{
-  position:relative;
-  padding:80px 65px 90px;
+.storybook-pages {
 
-  color:#443426;
+  position: relative;
+  padding: 80px 65px 90px;
+
+  color: #443426;
 
   background:
+
     radial-gradient(
       ellipse at top,
       rgba(255,250,224,0.8),
       transparent 65%
     ),
+
     linear-gradient(
       120deg,
       #d7c4a1 0%,
@@ -294,68 +463,65 @@ nav a:hover{
       #d5bd96 100%
     );
 
-  border-left:1px solid #9b784a;
-  border-right:1px solid #9b784a;
-  border-bottom:1px solid #9b784a;
+  border-left: 1px solid #9b784a;
+  border-right: 1px solid #9b784a;
+  border-bottom: 1px solid #9b784a;
+
 }
 
-.storybook-pages::before{
-  content:"";
-  position:absolute;
-  inset:22px;
-
-  border:1px solid rgba(105,75,42,0.3);
-  pointer-events:none;
+.storybook-pages::before {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(105,75,42,0.3);
+  pointer-events: none;
 }
 
-.storybook-pages section{
-  position:relative;
-  z-index:1;
+.storybook-pages section {
+  position: relative;
+  z-index: 1;
 }
 
 /* =========================
    共同章節樣式
 ========================= */
 
-.chapter-label{
-  margin:0 0 16px;
-  color:#8d6840;
-
-  font-family:"Cinzel",serif;
-  font-size:12px;
-  font-weight:600;
-  letter-spacing:4px;
-  text-align:center;
+.chapter-label {
+  margin: 0 0 16px;
+  color: #8d6840;
+  font-family: "Cinzel",serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-align: center;
 }
 
-.storybook-pages h2{
-  margin:0;
-  color:#493421;
-
-  font-size:clamp(23px,3vw,34px);
-  font-weight:600;
-  letter-spacing:4px;
-  line-height:1.6;
-  text-align:center;
+.storybook-pages h2 {
+  margin: 0;
+  color: #493421;
+  font-size: clamp(23px,3vw,34px);
+  font-weight: 600;
+  letter-spacing: 4px;
+  line-height: 1.6;
+  text-align: center;
 }
 
-.chapter-divider{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:18px;
-
-  margin:25px auto 45px;
-  color:#99744a;
-  font-size:16px;
+.chapter-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 25px auto 45px;
+  color: #99744a;
+  font-size: 16px;
 }
 
-.chapter-divider span{
-  display:block;
-  width:75px;
-  height:1px;
+.chapter-divider span {
+  display: block;
+  width: 75px;
+  height: 1px;
 
-  background:linear-gradient(
+  background: linear-gradient(
     90deg,
     transparent,
     rgba(126,89,49,0.65),
@@ -367,856 +533,872 @@ nav a:hover{
    活動序言
 ========================= */
 
-.story-introduction{
-  padding:30px 0 65px;
-  text-align:center;
+.story-introduction {
+  padding: 30px 0 65px;
+  text-align: center;
 }
 
-.story-text{
-  max-width:730px;
-  margin:auto;
-
-  color:#54412e;
-  font-size:15px;
-  line-height:2.8;
-  letter-spacing:1.5px;
+.story-text {
+  max-width: 730px;
+  margin: auto;
+  color: #54412e;
+  font-size: 15px;
+  line-height: 2.8;
+  letter-spacing: 1.5px;
 }
 
-.story-text p{
-  margin:0 0 25px;
+.story-text p {
+  margin: 0 0 25px;
 }
 
 /* =========================
    活動主照片
 ========================= */
 
-.hero-section{
-  margin:10px auto 100px;
-  text-align:center;
+.hero-section {
+  margin: 10px auto 100px;
+  text-align: center;
 }
 
-.hero-photo{
-  max-width:850px;
-  margin:auto;
-  padding:12px;
-
-  background:#f2e5c9;
-  border:1px solid rgba(112,79,43,0.55);
+.hero-photo {
+  max-width: 850px;
+  margin: auto;
+  padding: 12px;
+  background: #f2e5c9;
+  border: 1px solid rgba(112,79,43,0.55);
 
   box-shadow:
     0 8px 30px rgba(70,47,26,0.23),
     inset 0 0 0 4px rgba(159,123,73,0.12);
 }
 
-.hero-photo img{
-  width:100%;
-  height:auto;
-  display:block;
+.hero-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.photo-caption{
-  margin:22px 0 0;
-  color:#745638;
-
-  font-family:"Cinzel",serif;
-  font-size:13px;
-  letter-spacing:2px;
-  line-height:2;
+.photo-caption {
+  margin: 22px 0 0;
+  color: #745638;
+  font-family: "Cinzel",serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  line-height: 2;
 }
 
-.photo-caption span{
-  display:block;
-  font-size:11px;
-  letter-spacing:3px;
+.photo-caption span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 3px;
 }
 
 /* =========================
    Instagram 影片區
-   修改：單欄置中排列
+   原本單欄置中排列
 ========================= */
 
-.videos-section{
-  position:relative;
-  z-index:1;
-  margin:0 auto 110px;
-  text-align:center;
+.videos-section {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto 110px;
+  text-align: center;
 }
 
-/* 影片介紹文字 */
-
-.videos-intro{
-  margin:0 auto 45px;
-  color:#745638;
-  font-size:14px;
-  line-height:2.5;
-  letter-spacing:1px;
+.videos-intro {
+  margin: 0 auto 45px;
+  color: #745638;
+  font-size: 14px;
+  line-height: 2.5;
+  letter-spacing: 1px;
 }
 
-/* 三支影片由上往下排列 */
-
-.video-grid{
-  display:grid;
-
-  grid-template-columns:minmax(0,1fr);
-
-  gap:40px;
-
-  justify-items:center;
-  align-items:start;
-
-  width:100%;
+.video-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 40px;
+  justify-items: center;
+  align-items: start;
+  width: 100%;
 }
 
-/* 每支影片獨立置中 */
-
-.video-card{
-  width:100%;
-  max-width:440px;
-  min-width:0;
-
-  margin:0 auto;
-  padding:20px 15px 25px;
-
-  background:rgba(255,249,230,0.35);
-  border:1px solid rgba(114,79,40,0.4);
-
-  box-shadow:0 8px 25px rgba(70,47,26,0.12);
+.video-card {
+  width: 100%;
+  max-width: 440px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 20px 15px 25px;
+  background: rgba(255,249,230,0.35);
+  border: 1px solid rgba(114,79,40,0.4);
+  box-shadow: 0 8px 25px rgba(70,47,26,0.12);
 }
 
-/* 影片標題 */
-
-.video-heading{
-  min-height:100px;
-  padding:10px 0 20px;
+.video-heading {
+  min-height: 100px;
+  padding: 10px 0 20px;
 }
 
-.video-number{
-  display:block;
-  margin-bottom:12px;
-
-  color:#9a754b;
-  font-family:"Cinzel",serif;
-  font-size:11px;
-  letter-spacing:3px;
+.video-number {
+  display: block;
+  margin-bottom: 12px;
+  color: #9a754b;
+  font-family: "Cinzel",serif;
+  font-size: 11px;
+  letter-spacing: 3px;
 }
 
-.video-number:empty{
-  display:none;
+.video-number:empty {
+  display: none;
 }
 
-.video-heading h3{
-  margin:0 0 8px;
-  color:#493421;
-
-  font-family:"Cinzel",serif;
-  font-size:17px;
-  font-weight:500;
-  letter-spacing:1px;
+.video-heading h3 {
+  margin: 0 0 8px;
+  color: #493421;
+  font-family: "Cinzel",serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 1px;
 }
 
-.video-heading p{
-  margin:0;
-  color:#806044;
-  font-size:13px;
-  letter-spacing:2px;
+.video-heading p {
+  margin: 0;
+  color: #806044;
+  font-size: 13px;
+  letter-spacing: 2px;
 }
 
-.video-heading p:empty{
-  display:none;
+.video-heading p:empty {
+  display: none;
 }
 
-/* Instagram 嵌入影片 */
-
-.instagram-embed{
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  overflow:hidden;
+.instagram-embed {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 
-.instagram-embed .instagram-media{
-  margin:0 auto !important;
-  max-width:540px !important;
+.instagram-embed .instagram-media {
+  margin: 0 auto !important;
+  max-width: 540px !important;
 }
 
 /* 尚未公開影片的預告畫面 */
 
-.video-placeholder{
-  min-height:420px;
-  padding:25px 12px;
+.video-placeholder {
 
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:20px;
+  min-height: 420px;
+  padding: 25px 12px;
 
-  color:#d8c39a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
 
-  background:radial-gradient(
+  color: #d8c39a;
+
+  background: radial-gradient(
     ellipse at center,
     #263650,
     #101b2e 75%
   );
 
-  border:1px solid rgba(184,148,92,0.55);
-  outline:1px solid rgba(184,148,92,0.25);
-  outline-offset:-9px;
+  border: 1px solid rgba(184,148,92,0.55);
+  outline: 1px solid rgba(184,148,92,0.25);
+  outline-offset: -9px;
+
 }
 
-.placeholder-symbol{
-  color:#c4a46d;
-  font-size:35px;
+.placeholder-symbol {
+  color: #c4a46d;
+  font-size: 35px;
 }
 
-.placeholder-title{
-  font-family:"Cinzel",serif;
-  font-size:14px;
-  letter-spacing:2px;
-  line-height:1.8;
+.placeholder-title {
+  font-family: "Cinzel",serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  line-height: 1.8;
 }
 
-.placeholder-text{
-  color:rgba(233,217,185,0.65);
-
-  font-family:"Cinzel",serif;
-  font-size:11px;
-  font-style:italic;
-  letter-spacing:1px;
+.placeholder-text {
+  color: rgba(233,217,185,0.65);
+  font-family: "Cinzel",serif;
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: 1px;
 }
 
 /* Instagram 連結按鈕 */
 
-.instagram-link{
-  display:inline-block;
-  margin-top:20px;
-  padding:10px 18px;
-
-  color:#6b4d30;
-  text-decoration:none;
-
-  font-family:"Cinzel",serif;
-  font-size:11px;
-  letter-spacing:1px;
-
-  border:1px solid rgba(114,79,40,0.45);
-  transition:.3s ease;
+.instagram-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 18px;
+  color: #6b4d30;
+  text-decoration: none;
+  font-family: "Cinzel",serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  border: 1px solid rgba(114,79,40,0.45);
+  transition: .3s ease;
 }
 
-.instagram-link:hover{
-  color:#fff3d8;
-  background:#6b4d30;
+.instagram-link:hover {
+  color: #fff3d8;
+  background: #6b4d30;
 }
-
-/* 隱藏未啟用影片區塊 */
 
 .video-placeholder[hidden],
 .instagram-embed[hidden],
-.instagram-link[hidden]{
-  display:none !important;
+.instagram-link[hidden] {
+  display: none !important;
 }
 
 /* =========================
    魔法照片牆
 ========================= */
 
-.memories-section{
-  margin-bottom:110px;
+.memories-section {
+  margin-bottom: 110px;
 }
 
-.photo-grid{
-  max-width:1050px;
-  margin:auto;
-
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:18px;
+.photo-grid {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 18px;
 }
 
-.memory-photo{
-  margin:0;
-  padding:7px;
-
-  background:#f5e8cb;
-  border:1px solid rgba(111,77,42,0.45);
-
-  box-shadow:0 5px 16px rgba(72,49,25,0.18);
+.memory-photo {
+  margin: 0;
+  padding: 7px;
+  background: #f5e8cb;
+  border: 1px solid rgba(111,77,42,0.45);
+  box-shadow: 0 5px 16px rgba(72,49,25,0.18);
 
   transition:
     transform .35s ease,
     box-shadow .35s ease;
 }
 
-.memory-photo img{
-  width:100%;
-  aspect-ratio:3/4;
-  object-fit:cover;
-  display:block;
+.memory-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
 }
 
-.memory-photo:hover{
-  transform:translateY(-6px);
-
-  box-shadow:0 12px 28px rgba(72,49,25,0.3);
+.memory-photo:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(72,49,25,0.3);
 }
 
 /* =========================
    活動紀事
 ========================= */
 
-.chronicle-section{
-  max-width:800px;
-  margin:0 auto 110px;
+.chronicle-section {
+  max-width: 800px;
+  margin: 0 auto 110px;
 }
 
-.chronicle-list{
-  display:flex;
-  flex-direction:column;
+.chronicle-list {
+  display: flex;
+  flex-direction: column;
 }
 
-.chronicle-entry{
-  display:flex;
-  align-items:center;
-  gap:28px;
-  padding:22px 15px;
-
-  border-bottom:1px solid rgba(111,77,42,0.22);
+.chronicle-entry {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 15px;
+  border-bottom: 1px solid rgba(111,77,42,0.22);
 }
 
-.chronicle-entry:first-child{
-  border-top:1px solid rgba(111,77,42,0.22);
+.chronicle-entry:first-child {
+  border-top: 1px solid rgba(111,77,42,0.22);
 }
 
-.chronicle-number{
-  flex:0 0 52px;
-  width:52px;
-  height:52px;
+.chronicle-number {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
 
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  border:1px solid rgba(131,94,52,0.55);
-  border-radius:50%;
+  border: 1px solid rgba(131,94,52,0.55);
+  border-radius: 50%;
 
-  color:#805a32;
-  font-family:"Cinzel",serif;
-  font-size:19px;
+  color: #805a32;
+  font-family: "Cinzel",serif;
+  font-size: 19px;
 
-  background:rgba(255,248,222,0.35);
+  background: rgba(255,248,222,0.35);
 }
 
-.chronicle-text h3{
-  margin:0 0 7px;
-  color:#513a25;
-
-  font-family:"Cinzel",serif;
-  font-size:17px;
-  font-weight:500;
-  letter-spacing:1px;
+.chronicle-text h3 {
+  margin: 0 0 7px;
+  color: #513a25;
+  font-family: "Cinzel",serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 1px;
 }
 
-.chronicle-text p{
-  margin:0;
-  color:#826346;
-  font-size:13px;
-  letter-spacing:2px;
+.chronicle-text p {
+  margin: 0;
+  color: #826346;
+  font-size: 13px;
+  letter-spacing: 2px;
 }
 
 /* =========================
-   參與巫師名錄
+   原本羊皮紙出席名錄
 ========================= */
 
-.attendees-box{
-  margin:0 auto 90px;
-  padding:55px 35px;
+.attendees-box {
+  margin: 0 auto 90px;
+  padding: 55px 35px;
 
-  border:1px solid rgba(114,79,40,0.45);
-  background:rgba(255,249,230,0.3);
+  border: 1px solid rgba(114,79,40,0.45);
+  background: rgba(255,249,230,0.3);
 
-  box-shadow:inset 0 0 35px rgba(124,87,45,0.08);
+  box-shadow: inset 0 0 35px rgba(124,87,45,0.08);
 }
 
-.attendees-box h2{
-  font-family:"Cinzel",serif;
-  font-size:30px;
-  letter-spacing:2px;
+.attendees-box h2 {
+  font-family: "Cinzel",serif;
+  font-size: 30px;
+  letter-spacing: 2px;
 }
 
-.attendees-subtitle{
-  margin:15px 0 0;
-  color:#8c6942;
-
-  font-family:"Cinzel",serif;
-  font-size:12px;
-  letter-spacing:2px;
-  text-align:center;
+.attendees-subtitle {
+  margin: 15px 0 0;
+  color: #8c6942;
+  font-family: "Cinzel",serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-align: center;
 }
 
-.attendee-list{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:14px;
+.attendee-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
 }
 
-.attendee-list span{
-  min-width:120px;
-  padding:11px 18px;
+.attendee-list span {
+  min-width: 120px;
+  padding: 11px 18px;
 
-  color:#62482f;
-  text-align:center;
-  font-size:14px;
+  color: #62482f;
+  text-align: center;
+  font-size: 14px;
 
-  background:rgba(255,250,235,0.4);
-  border:1px solid rgba(120,84,45,0.35);
+  background: rgba(255,250,235,0.4);
+  border: 1px solid rgba(120,84,45,0.35);
 
-  transition:.3s ease;
+  transition: .3s ease;
 }
 
-.attendee-list span:hover{
-  color:#382817;
-  background:rgba(255,250,235,0.75);
-
-  transform:translateY(-3px);
-
-  box-shadow:0 5px 15px rgba(100,70,35,0.15);
+.attendee-list span:hover {
+  color: #382817;
+  background: rgba(255,250,235,0.75);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(100,70,35,0.15);
 }
 
 /* =========================
    故事書結尾
 ========================= */
 
-.storybook-ending{
-  position:relative;
-  z-index:1;
-  padding:35px 15px 10px;
-  text-align:center;
+.storybook-ending {
+  position: relative;
+  z-index: 1;
+  padding: 35px 15px 10px;
+  text-align: center;
 }
 
-.ending-ornament{
-  color:#99744a;
-  font-size:17px;
-  letter-spacing:7px;
+.ending-ornament {
+  color: #99744a;
+  font-size: 17px;
+  letter-spacing: 7px;
 }
 
-.ending-quote{
-  margin:28px 0;
-  color:#61472f;
-
-  font-family:"Cinzel",serif;
-  font-size:14px;
-  font-style:italic;
-  letter-spacing:1px;
-  line-height:2.4;
+.ending-quote {
+  margin: 28px 0;
+  color: #61472f;
+  font-family: "Cinzel",serif;
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: 1px;
+  line-height: 2.4;
 }
 
-.ending-quote span{
-  display:block;
+.ending-quote span {
+  display: block;
 }
 
-.ending-signature{
-  margin-top:35px;
-  color:#99744a;
-
-  font-family:"Cinzel",serif;
-  font-size:11px;
-  letter-spacing:4px;
+.ending-signature {
+  margin-top: 35px;
+  color: #99744a;
+  font-family: "Cinzel",serif;
+  font-size: 11px;
+  letter-spacing: 4px;
 }
 
 /* =========================
    圖片基本保護
 ========================= */
 
-img{
-  -webkit-user-drag:none;
-  user-select:none;
+img {
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 /* =========================
-   照片放大燈箱
-   手機穩定性修正版
+   原本照片放大燈箱
 ========================= */
 
 .hero-photo img,
-.photo-grid img{
-  cursor:zoom-in;
+.photo-grid img {
+  cursor: zoom-in;
 }
 
-.photo-lightbox{
-  position:fixed;
-  inset:0;
-  z-index:9999;
+.photo-lightbox {
 
-  display:none;
-  visibility:hidden;
-  pointer-events:none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
 
-  align-items:center;
-  justify-content:center;
+  display: none;
+  visibility: hidden;
+  pointer-events: none;
 
-  background:rgba(3,7,15,0.96);
+  align-items: center;
+  justify-content: center;
 
-  backdrop-filter:none;
-  -webkit-backdrop-filter:none;
+  background: rgba(3,7,15,0.96);
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
 }
 
-.photo-lightbox.active{
-  display:flex;
-  visibility:visible;
-  pointer-events:auto;
+.photo-lightbox.active {
+  display: flex;
+  visibility: visible;
+  pointer-events: auto;
 }
 
-.photo-lightbox img{
-  max-width:85vw;
-  max-height:80vh;
-
-  width:auto;
-  height:auto;
-  object-fit:contain;
-
-  pointer-events:none;
-
-  border:2px solid #b8945c;
-
-  box-shadow:0 0 35px rgba(184,148,92,0.18);
+.photo-lightbox img {
+  max-width: 85vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  border: 2px solid #b8945c;
+  box-shadow: 0 0 35px rgba(184,148,92,0.18);
 }
 
 .lightbox-close,
 .lightbox-prev,
-.lightbox-next{
-  position:absolute;
-  border:none;
-
-  color:#d8c39a;
-  cursor:pointer;
-
-  touch-action:manipulation;
+.lightbox-next {
+  position: absolute;
+  border: none;
+  color: #d8c39a;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-.lightbox-close{
-  top:15px;
-  right:15px;
-  z-index:10001;
+.lightbox-close {
+  top: 15px;
+  right: 15px;
+  z-index: 10001;
 
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  width:50px;
-  height:50px;
-  padding:0;
+  width: 50px;
+  height: 50px;
+  padding: 0;
 
-  background:rgba(16,27,46,0.8);
-  border-radius:50%;
+  background: rgba(16,27,46,0.8);
+  border-radius: 50%;
 
-  color:#e9d9b9;
-  font-size:36px;
+  color: #e9d9b9;
+  font-size: 36px;
 }
 
 .lightbox-prev,
-.lightbox-next{
-  top:50%;
-  z-index:10000;
-
-  width:48px;
-  height:55px;
-
-  background:rgba(16,27,46,0.55);
-  font-size:36px;
-
-  transform:translateY(-50%);
+.lightbox-next {
+  top: 50%;
+  z-index: 10000;
+  width: 48px;
+  height: 55px;
+  background: rgba(16,27,46,0.55);
+  font-size: 36px;
+  transform: translateY(-50%);
 }
 
-.lightbox-prev{
-  left:15px;
+.lightbox-prev {
+  left: 15px;
 }
 
-.lightbox-next{
-  right:15px;
+.lightbox-next {
+  right: 15px;
 }
 
 .lightbox-close:hover,
 .lightbox-prev:hover,
-.lightbox-next:hover{
-  color:white;
-  background:rgba(38,54,80,0.9);
+.lightbox-next:hover {
+  color: white;
+  background: rgba(38,54,80,0.9);
 }
 
-.lightbox-counter{
-  position:absolute;
-  bottom:25px;
-
-  color:#c4a46d;
-
-  font-family:"Cinzel",serif;
-  font-size:13px;
-  letter-spacing:3px;
-
-  pointer-events:none;
+.lightbox-counter {
+  position: absolute;
+  bottom: 25px;
+  color: #c4a46d;
+  font-family: "Cinzel",serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  pointer-events: none;
 }
 
 /* =========================
    平板版
+   保留原本故事書寬度
 ========================= */
 
-@media(max-width:1000px){
+@media (max-width:1000px) {
 
-  .page{
-    flex-direction:column;
+  .page {
+    flex-direction: column;
   }
 
-  .sidebar{
-    width:100%;
-    min-height:auto;
+  .sidebar {
 
-    border-right:none;
-    border-bottom:1px solid rgba(184,148,92,0.2);
+    position: relative;
+
+    flex: none;
+    width: 100%;
+
+    min-height: auto;
+    max-height: none;
+
+    overflow-y: visible;
+
+    padding: 24px 20px 20px;
+
+    border-right: none;
+    border-bottom: 1px solid var(--gold-dim);
+
   }
 
-  nav{
-    flex-direction:row;
-    flex-wrap:wrap;
-    justify-content:center;
+  .logo-link {
+    margin-bottom: 20px;
   }
 
-  .content{
-    padding:40px 24px;
+  .logo {
+    width: 100px;
   }
 
-  .storybook-cover{
-    min-height:520px;
-    padding:85px 35px;
+  .navigation {
+
+    grid-template-columns:
+      repeat(2,minmax(0,1fr));
+
   }
 
-  .storybook-pages{
-    padding:65px 40px 75px;
+  .navigation a {
+
+    min-height: 47px;
+
+    font-size: 12px;
+    letter-spacing: 1.2px;
+
+    justify-content: center;
+    text-align: center;
+
+    padding: 10px 17px;
+
   }
 
-  .photo-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
+  .navigation a:nth-child(odd) {
+    border-right: 1px solid var(--gold-dim);
   }
 
-  .attendee-list{
-    justify-content:center;
+  .navigation a::after {
+    display: none;
+  }
+
+  .navigation a:last-child {
+    grid-column: 1 / -1;
+    border-right: none;
+  }
+
+  .content {
+    width: 100%;
+    padding: 40px 24px;
+  }
+
+  .storybook-cover {
+    min-height: 520px;
+    padding: 85px 35px;
+  }
+
+  .storybook-pages {
+    padding: 65px 40px 75px;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .attendee-list {
+    justify-content: center;
   }
 
 }
 
 /* =========================
-   Instagram 影片響應式
-   所有尺寸保持單欄
+   Instagram 單欄影片
 ========================= */
 
-@media(max-width:1100px){
+@media (max-width:1100px) {
 
-  .video-grid{
-    grid-template-columns:minmax(0,1fr);
+  .video-grid {
+    grid-template-columns: minmax(0,1fr);
   }
 
-  .video-card{
-    width:100%;
-    max-width:440px;
-    margin:0 auto;
+  .video-card {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
   }
 
 }
 
 /* =========================
-   手機版
+   手機版故事書
+   保留原本設計
 ========================= */
 
-@media(max-width:600px){
+@media (max-width:600px) {
 
-  .content{
-    padding:25px 12px;
+  .content {
+    padding: 25px 12px;
   }
 
-  .storybook-cover{
-    min-height:450px;
-    padding:80px 30px;
+  .storybook-cover {
+    min-height: 450px;
+    padding: 80px 30px;
   }
 
-  .storybook-cover::before{
-    inset:12px;
+  .storybook-cover::before {
+    inset: 12px;
   }
 
-  .storybook-cover::after{
-    inset:18px;
+  .storybook-cover::after {
+    inset: 18px;
   }
 
-  .storybook-cover h1{
-    font-size:29px;
-    letter-spacing:1px;
+  .storybook-cover h1 {
+    font-size: 29px;
+    letter-spacing: 1px;
   }
 
-  .small-title{
-    font-size:10px;
-    letter-spacing:3px;
+  .small-title {
+    font-size: 10px;
+    letter-spacing: 3px;
   }
 
-  .edition-label{
-    font-size:11px;
-    letter-spacing:2px;
+  .edition-label {
+    font-size: 11px;
+    letter-spacing: 2px;
   }
 
-  .gathering-subtitle{
-    font-size:11px;
-    letter-spacing:2px;
+  .gathering-subtitle {
+    font-size: 11px;
+    letter-spacing: 2px;
   }
 
-  .cover-quote{
-    margin-top:45px;
-    font-size:11px;
+  .cover-quote {
+    margin-top: 45px;
+    font-size: 11px;
   }
 
-  .storybook-pages{
-    padding:55px 25px 65px;
+  .storybook-pages {
+    padding: 55px 25px 65px;
   }
 
-  .storybook-pages::before{
-    inset:12px;
+  .storybook-pages::before {
+    inset: 12px;
   }
 
-  .story-text{
-    font-size:13px;
-    line-height:2.5;
-    letter-spacing:1px;
+  .story-text {
+    font-size: 13px;
+    line-height: 2.5;
+    letter-spacing: 1px;
   }
 
-  .storybook-pages h2{
-    font-size:23px;
-    letter-spacing:2px;
+  .storybook-pages h2 {
+    font-size: 23px;
+    letter-spacing: 2px;
   }
 
-  .chapter-label{
-    font-size:10px;
-    letter-spacing:2px;
+  .chapter-label {
+    font-size: 10px;
+    letter-spacing: 2px;
   }
 
-  .hero-section{
-    margin-bottom:75px;
+  .hero-section {
+    margin-bottom: 75px;
   }
 
-  .videos-section{
-    margin-bottom:80px;
+  .videos-section {
+    margin-bottom: 80px;
   }
 
-  .videos-intro{
-    font-size:12px;
-    margin-bottom:30px;
+  .videos-intro {
+    font-size: 12px;
+    margin-bottom: 30px;
   }
 
-  .video-card{
-    padding:15px 10px 20px;
+  .video-card {
+    padding: 15px 10px 20px;
   }
 
-  .video-placeholder{
-    min-height:350px;
+  .video-placeholder {
+    min-height: 350px;
   }
 
-  .video-heading{
-    min-height:auto;
+  .video-heading {
+    min-height: auto;
   }
 
-  .memories-section{
-    margin-bottom:80px;
+  .memories-section {
+    margin-bottom: 80px;
   }
 
-  .photo-grid{
-    gap:10px;
+  .photo-grid {
+    gap: 10px;
   }
 
-  .memory-photo{
-    padding:4px;
+  .memory-photo {
+    padding: 4px;
   }
 
-  .chronicle-section{
-    margin-bottom:80px;
+  .chronicle-section {
+    margin-bottom: 80px;
   }
 
-  .chronicle-entry{
-    gap:15px;
-    padding:18px 5px;
+  .chronicle-entry {
+    gap: 15px;
+    padding: 18px 5px;
   }
 
-  .chronicle-number{
-    flex-basis:42px;
-    width:42px;
-    height:42px;
-    font-size:16px;
+  .chronicle-number {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
   }
 
-  .chronicle-text h3{
-    font-size:14px;
+  .chronicle-text h3 {
+    font-size: 14px;
   }
 
-  .attendees-box{
-    padding:35px 15px;
+  .attendees-box {
+    padding: 35px 15px;
   }
 
-  .attendees-box h2{
-    font-size:23px;
+  .attendees-box h2 {
+    font-size: 23px;
   }
 
-  .attendee-list{
-    gap:9px;
+  .attendee-list {
+    gap: 9px;
   }
 
-  .attendee-list span{
-    min-width:0;
-    padding:9px 12px;
-    font-size:12px;
+  .attendee-list span {
+    min-width: 0;
+    padding: 9px 12px;
+    font-size: 12px;
   }
 
-  .ending-quote{
-    font-size:11px;
-    line-height:2.2;
+  .ending-quote {
+    font-size: 11px;
+    line-height: 2.2;
   }
 
   /* 手機照片燈箱 */
 
-  .photo-lightbox img{
-    max-width:94vw;
-    max-height:70vh;
+  .photo-lightbox img {
+    max-width: 94vw;
+    max-height: 70vh;
   }
 
-  .lightbox-close{
-    top:12px;
-    right:12px;
+  .lightbox-close {
+    top: 12px;
+    right: 12px;
   }
 
   .lightbox-prev,
-  .lightbox-next{
-    top:auto;
-    bottom:35px;
+  .lightbox-next {
 
-    width:45px;
-    height:45px;
+    top: auto;
+    bottom: 35px;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    width: 45px;
+    height: 45px;
 
-    transform:none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    background:rgba(16,27,46,0.75);
-    border:1px solid rgba(184,148,92,0.35);
-    border-radius:50%;
+    transform: none;
 
-    font-size:28px;
+    background: rgba(16,27,46,0.75);
+    border: 1px solid rgba(184,148,92,0.35);
+    border-radius: 50%;
+
+    font-size: 28px;
+
   }
 
-  .lightbox-prev{
-    left:20px;
+  .lightbox-prev {
+    left: 20px;
   }
 
-  .lightbox-next{
-    right:20px;
+  .lightbox-next {
+    right: 20px;
   }
 
-  .lightbox-counter{
-    bottom:48px;
+  .lightbox-counter {
+    bottom: 48px;
+  }
+
+}
+
+/* =========================
+   小型手機導覽
+========================= */
+
+@media (max-width:360px) {
+
+  .navigation a {
+    font-size: 11px;
+    letter-spacing: 0.8px;
   }
 
 }
@@ -1225,13 +1407,16 @@ img{
    減少動態效果
 ========================= */
 
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) {
 
   *,
   *::before,
-  *::after{
-    scroll-behavior:auto;
-    transition:none !important;
+  *::after {
+
+    scroll-behavior: auto;
+
+    transition: none !important;
+
   }
 
 }

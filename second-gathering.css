@@ -4,7 +4,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap');
 
 /* =========================
-   全站統一色彩與字型
+   全站統一色彩及字型
 ========================= */
 
 :root {
@@ -43,13 +43,18 @@ html {
 }
 
 body {
+
   position: relative;
   isolation: isolate;
+
   margin: 0;
   min-height: 100vh;
+
   background: transparent;
+
   color: white;
   font-family: var(--chinese);
+
 }
 
 /* =========================
@@ -64,6 +69,7 @@ body::before {
   inset: 0;
 
   z-index: -1;
+
   pointer-events: none;
 
   background-image:
@@ -80,6 +86,10 @@ body::before {
   background-repeat: no-repeat;
 
 }
+
+/* =========================
+   全站統一網頁結構
+========================= */
 
 .page {
 
@@ -102,7 +112,7 @@ body::before {
 }
 
 /* =========================
-   全站統一側邊導覽
+   統一側邊導覽列
 ========================= */
 
 .sidebar {
@@ -110,8 +120,9 @@ body::before {
   position: sticky;
   top: 0;
 
-  flex: 0 0 var(--sidebar-width);
   width: var(--sidebar-width);
+
+  flex: 0 0 var(--sidebar-width);
 
   align-self: flex-start;
 
@@ -122,6 +133,7 @@ body::before {
 
   display: flex;
   flex-direction: column;
+
   align-items: stretch;
 
   padding: 42px 24px 30px;
@@ -172,7 +184,7 @@ body::before {
 }
 
 /* =========================
-   統一導覽連結
+   全站統一導覽連結
 ========================= */
 
 .navigation {
@@ -258,33 +270,50 @@ body::before {
 .navigation a[aria-current="true"]::after {
 
   background: var(--gold-light);
+
   border-color: var(--gold-light);
 
 }
 
 /* =========================
-   原本主要內容
+   主要內容
+
+   與第一屆統一外圍比例
 ========================= */
 
 .content {
+
   flex: 1;
+
   min-width: 0;
+
   min-height: 100vh;
-  padding: 80px;
+
+  padding:
+
+    clamp(38px,6vw,85px)
+
+    clamp(22px,5vw,80px);
+
 }
 
 .gathering-section {
+
   width: 100%;
-  max-width: 1400px;
+
+  max-width: 790px;
+
   margin: auto;
 
   box-shadow:
     0 25px 80px rgba(0,0,0,0.55);
+
 }
 
 /* =========================
    魔法故事書封面
-   完整保留原始設計
+
+   保留原本軍藍色設計
 ========================= */
 
 .storybook-cover {
@@ -293,10 +322,12 @@ body::before {
   overflow: hidden;
 
   min-height: 620px;
+
   padding: 110px 55px 95px;
 
   display: flex;
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
 
@@ -317,48 +348,74 @@ body::before {
       #080e19 100%
     );
 
-  border: 1px solid rgba(184,148,92,0.5);
+  border:
+    1px solid rgba(184,148,92,0.5);
 
   color: #e9d9b9;
 
 }
 
 .storybook-cover::before {
+
   content: "";
+
   position: absolute;
+
   inset: 18px;
-  border: 1px solid rgba(194,157,96,0.5);
+
+  border:
+    1px solid rgba(194,157,96,0.5);
+
   pointer-events: none;
+
 }
 
 .storybook-cover::after {
+
   content: "";
+
   position: absolute;
+
   inset: 25px;
-  border: 1px solid rgba(194,157,96,0.15);
+
+  border:
+    1px solid rgba(194,157,96,0.15);
+
   pointer-events: none;
+
 }
 
 .cover-ornament {
+
   display: flex;
+
   align-items: center;
   justify-content: center;
+
   gap: 18px;
+
   margin-bottom: 42px;
+
   color: #c4a46d;
+
 }
 
 .ornament-line {
+
   display: block;
+
   width: 75px;
   height: 1px;
 
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #b8945c,
-    transparent
-  );
+  background:
+
+    linear-gradient(
+      90deg,
+      transparent,
+      #b8945c,
+      transparent
+    );
+
 }
 
 .ornament-symbol {
@@ -366,31 +423,53 @@ body::before {
 }
 
 .small-title {
+
   margin: 0 0 30px;
+
   color: #c4a46d;
+
   font-family: "Cinzel",serif;
+
   font-size: 12px;
+
   letter-spacing: 5px;
+
   text-transform: uppercase;
+
 }
 
 .edition-label {
+
   margin: 0 0 18px;
+
   color: #e2d2b0;
+
   font-family: "Cinzel",serif;
+
   font-size: 13px;
+
   letter-spacing: 5px;
+
 }
 
 .storybook-cover h1 {
+
   margin: 0;
+
   color: #e9d9b9;
+
   font-family: "Cinzel",serif;
+
   font-size: clamp(30px,4vw,56px);
+
   font-weight: 500;
+
   letter-spacing: 3px;
   line-height: 1.5;
-  text-shadow: 0 3px 18px rgba(0,0,0,0.65);
+
+  text-shadow:
+    0 3px 18px rgba(0,0,0,0.65);
+
 }
 
 .storybook-cover h1 span {
@@ -398,51 +477,76 @@ body::before {
 }
 
 .cover-divider {
+
   width: 145px;
   height: 1px;
+
   margin: 32px auto;
 
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #c4a46d,
-    transparent
-  );
+  background:
+
+    linear-gradient(
+      90deg,
+      transparent,
+      #c4a46d,
+      transparent
+    );
+
 }
 
 .gathering-subtitle {
+
   margin: 0;
+
   color: #c4a46d;
+
   font-family: "Cinzel",serif;
+
   font-size: 13px;
+
   letter-spacing: 4px;
+
 }
 
 .cover-quote {
+
   margin: 65px 0 0;
+
   color: rgba(233,217,185,0.75);
+
   font-family: "Cinzel",serif;
+
   font-size: 14px;
+
   font-style: italic;
+
   letter-spacing: 1px;
   line-height: 2.2;
+
 }
 
 .cover-bottom-ornament {
+
   margin-top: 35px;
+
   color: #b8945c;
+
   font-size: 17px;
+
   letter-spacing: 8px;
+
 }
 
 /* =========================
    羊皮紙內頁
+
    完整保留原始設計
 ========================= */
 
 .storybook-pages {
 
   position: relative;
+
   padding: 80px 65px 90px;
 
   color: #443426;
@@ -470,16 +574,26 @@ body::before {
 }
 
 .storybook-pages::before {
+
   content: "";
+
   position: absolute;
+
   inset: 22px;
-  border: 1px solid rgba(105,75,42,0.3);
+
+  border:
+    1px solid rgba(105,75,42,0.3);
+
   pointer-events: none;
+
 }
 
 .storybook-pages section {
+
   position: relative;
+
   z-index: 1;
+
 }
 
 /* =========================
@@ -487,46 +601,72 @@ body::before {
 ========================= */
 
 .chapter-label {
+
   margin: 0 0 16px;
+
   color: #8d6840;
+
   font-family: "Cinzel",serif;
+
   font-size: 12px;
   font-weight: 600;
+
   letter-spacing: 4px;
+
   text-align: center;
+
 }
 
 .storybook-pages h2 {
+
   margin: 0;
+
   color: #493421;
+
   font-size: clamp(23px,3vw,34px);
+
   font-weight: 600;
+
   letter-spacing: 4px;
   line-height: 1.6;
+
   text-align: center;
+
 }
 
 .chapter-divider {
+
   display: flex;
+
   align-items: center;
   justify-content: center;
+
   gap: 18px;
+
   margin: 25px auto 45px;
+
   color: #99744a;
+
   font-size: 16px;
+
 }
 
 .chapter-divider span {
+
   display: block;
+
   width: 75px;
   height: 1px;
 
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(126,89,49,0.65),
-    transparent
-  );
+  background:
+
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(126,89,49,0.65),
+      transparent
+    );
+
 }
 
 /* =========================
@@ -534,21 +674,32 @@ body::before {
 ========================= */
 
 .story-introduction {
+
   padding: 30px 0 65px;
+
   text-align: center;
+
 }
 
 .story-text {
+
   max-width: 730px;
+
   margin: auto;
+
   color: #54412e;
+
   font-size: 15px;
+
   line-height: 2.8;
   letter-spacing: 1.5px;
+
 }
 
 .story-text p {
+
   margin: 0 0 25px;
+
 }
 
 /* =========================
@@ -556,95 +707,163 @@ body::before {
 ========================= */
 
 .hero-section {
+
   margin: 10px auto 100px;
+
   text-align: center;
+
 }
 
 .hero-photo {
+
   max-width: 850px;
+
   margin: auto;
+
   padding: 12px;
+
   background: #f2e5c9;
-  border: 1px solid rgba(112,79,43,0.55);
+
+  border:
+    1px solid rgba(112,79,43,0.55);
 
   box-shadow:
+
     0 8px 30px rgba(70,47,26,0.23),
+
     inset 0 0 0 4px rgba(159,123,73,0.12);
+
 }
 
 .hero-photo img {
+
   width: 100%;
+
   height: auto;
+
   display: block;
+
 }
 
 .photo-caption {
+
   margin: 22px 0 0;
+
   color: #745638;
+
   font-family: "Cinzel",serif;
+
   font-size: 13px;
+
   letter-spacing: 2px;
+
   line-height: 2;
+
 }
 
 .photo-caption span {
+
   display: block;
+
   font-size: 11px;
+
   letter-spacing: 3px;
+
 }
 
 /* =========================
    Instagram 影片區
-   原本單欄置中排列
 ========================= */
 
 .videos-section {
+
   position: relative;
+
   z-index: 1;
+
   margin: 0 auto 110px;
+
   text-align: center;
+
 }
 
 .videos-intro {
+
   margin: 0 auto 45px;
+
   color: #745638;
+
   font-size: 14px;
+
   line-height: 2.5;
+
   letter-spacing: 1px;
+
 }
 
+/* 單欄置中影片排列 */
+
 .video-grid {
+
   display: grid;
+
   grid-template-columns: minmax(0,1fr);
+
   gap: 40px;
+
   justify-items: center;
+
   align-items: start;
+
   width: 100%;
+
 }
 
 .video-card {
+
   width: 100%;
+
   max-width: 440px;
+
   min-width: 0;
+
   margin: 0 auto;
+
   padding: 20px 15px 25px;
-  background: rgba(255,249,230,0.35);
-  border: 1px solid rgba(114,79,40,0.4);
-  box-shadow: 0 8px 25px rgba(70,47,26,0.12);
+
+  background:
+    rgba(255,249,230,0.35);
+
+  border:
+    1px solid rgba(114,79,40,0.4);
+
+  box-shadow:
+    0 8px 25px rgba(70,47,26,0.12);
+
 }
 
 .video-heading {
+
   min-height: 100px;
+
   padding: 10px 0 20px;
+
 }
 
 .video-number {
+
   display: block;
+
   margin-bottom: 12px;
+
   color: #9a754b;
+
   font-family: "Cinzel",serif;
+
   font-size: 11px;
+
   letter-spacing: 3px;
+
 }
 
 .video-number:empty {
@@ -652,19 +871,31 @@ body::before {
 }
 
 .video-heading h3 {
+
   margin: 0 0 8px;
+
   color: #493421;
+
   font-family: "Cinzel",serif;
+
   font-size: 17px;
+
   font-weight: 500;
+
   letter-spacing: 1px;
+
 }
 
 .video-heading p {
+
   margin: 0;
+
   color: #806044;
+
   font-size: 13px;
+
   letter-spacing: 2px;
+
 }
 
 .video-heading p:empty {
@@ -672,88 +903,137 @@ body::before {
 }
 
 .instagram-embed {
+
   width: 100%;
+
   max-width: 100%;
+
   min-width: 0;
+
   overflow: hidden;
+
 }
 
 .instagram-embed .instagram-media {
+
   margin: 0 auto !important;
+
   max-width: 540px !important;
+
 }
 
-/* 尚未公開影片的預告畫面 */
+/* =========================
+   尚未公開影片預告
+========================= */
 
 .video-placeholder {
 
   min-height: 420px;
+
   padding: 25px 12px;
 
   display: flex;
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
+
   gap: 20px;
 
   color: #d8c39a;
 
-  background: radial-gradient(
-    ellipse at center,
-    #263650,
-    #101b2e 75%
-  );
+  background:
 
-  border: 1px solid rgba(184,148,92,0.55);
-  outline: 1px solid rgba(184,148,92,0.25);
+    radial-gradient(
+      ellipse at center,
+      #263650,
+      #101b2e 75%
+    );
+
+  border:
+    1px solid rgba(184,148,92,0.55);
+
+  outline:
+    1px solid rgba(184,148,92,0.25);
+
   outline-offset: -9px;
 
 }
 
 .placeholder-symbol {
+
   color: #c4a46d;
+
   font-size: 35px;
+
 }
 
 .placeholder-title {
+
   font-family: "Cinzel",serif;
+
   font-size: 14px;
+
   letter-spacing: 2px;
   line-height: 1.8;
+
 }
 
 .placeholder-text {
+
   color: rgba(233,217,185,0.65);
+
   font-family: "Cinzel",serif;
+
   font-size: 11px;
+
   font-style: italic;
+
   letter-spacing: 1px;
+
 }
 
-/* Instagram 連結按鈕 */
+/* Instagram 按鈕 */
 
 .instagram-link {
+
   display: inline-block;
+
   margin-top: 20px;
+
   padding: 10px 18px;
+
   color: #6b4d30;
+
   text-decoration: none;
+
   font-family: "Cinzel",serif;
+
   font-size: 11px;
+
   letter-spacing: 1px;
-  border: 1px solid rgba(114,79,40,0.45);
+
+  border:
+    1px solid rgba(114,79,40,0.45);
+
   transition: .3s ease;
+
 }
 
 .instagram-link:hover {
+
   color: #fff3d8;
+
   background: #6b4d30;
+
 }
 
 .video-placeholder[hidden],
 .instagram-embed[hidden],
 .instagram-link[hidden] {
+
   display: none !important;
+
 }
 
 /* =========================
@@ -761,39 +1041,67 @@ body::before {
 ========================= */
 
 .memories-section {
+
   margin-bottom: 110px;
+
 }
 
 .photo-grid {
+
   max-width: 1050px;
+
   margin: auto;
+
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+
+  grid-template-columns:
+    repeat(4,minmax(0,1fr));
+
   gap: 18px;
+
 }
 
 .memory-photo {
+
   margin: 0;
+
   padding: 7px;
+
   background: #f5e8cb;
-  border: 1px solid rgba(111,77,42,0.45);
-  box-shadow: 0 5px 16px rgba(72,49,25,0.18);
+
+  border:
+    1px solid rgba(111,77,42,0.45);
+
+  box-shadow:
+    0 5px 16px rgba(72,49,25,0.18);
 
   transition:
+
     transform .35s ease,
+
     box-shadow .35s ease;
+
 }
 
 .memory-photo img {
+
   width: 100%;
+
   aspect-ratio: 3 / 4;
+
   object-fit: cover;
+
   display: block;
+
 }
 
 .memory-photo:hover {
+
   transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(72,49,25,0.3);
+
+  box-shadow:
+    0 12px 28px rgba(72,49,25,0.3);
+
 }
 
 /* =========================
@@ -801,117 +1109,192 @@ body::before {
 ========================= */
 
 .chronicle-section {
+
   max-width: 800px;
+
   margin: 0 auto 110px;
+
 }
 
 .chronicle-list {
+
   display: flex;
+
   flex-direction: column;
+
 }
 
 .chronicle-entry {
+
   display: flex;
+
   align-items: center;
+
   gap: 28px;
+
   padding: 22px 15px;
-  border-bottom: 1px solid rgba(111,77,42,0.22);
+
+  border-bottom:
+    1px solid rgba(111,77,42,0.22);
+
 }
 
 .chronicle-entry:first-child {
-  border-top: 1px solid rgba(111,77,42,0.22);
+
+  border-top:
+    1px solid rgba(111,77,42,0.22);
+
 }
 
 .chronicle-number {
+
   flex: 0 0 52px;
+
   width: 52px;
   height: 52px;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgba(131,94,52,0.55);
+  border:
+    1px solid rgba(131,94,52,0.55);
+
   border-radius: 50%;
 
   color: #805a32;
+
   font-family: "Cinzel",serif;
+
   font-size: 19px;
 
-  background: rgba(255,248,222,0.35);
+  background:
+    rgba(255,248,222,0.35);
+
 }
 
 .chronicle-text h3 {
+
   margin: 0 0 7px;
+
   color: #513a25;
+
   font-family: "Cinzel",serif;
+
   font-size: 17px;
+
   font-weight: 500;
+
   letter-spacing: 1px;
+
 }
 
 .chronicle-text p {
+
   margin: 0;
+
   color: #826346;
+
   font-size: 13px;
+
   letter-spacing: 2px;
+
 }
 
 /* =========================
-   原本羊皮紙出席名錄
+   原版羊皮紙出席名錄
 ========================= */
 
 .attendees-box {
+
   margin: 0 auto 90px;
+
   padding: 55px 35px;
 
-  border: 1px solid rgba(114,79,40,0.45);
-  background: rgba(255,249,230,0.3);
+  border:
+    1px solid rgba(114,79,40,0.45);
 
-  box-shadow: inset 0 0 35px rgba(124,87,45,0.08);
+  background:
+    rgba(255,249,230,0.3);
+
+  box-shadow:
+    inset 0 0 35px rgba(124,87,45,0.08);
+
 }
 
 .attendees-box h2 {
+
   font-family: "Cinzel",serif;
+
   font-size: 30px;
+
   letter-spacing: 2px;
+
 }
 
 .attendees-subtitle {
+
   margin: 15px 0 0;
+
   color: #8c6942;
+
   font-family: "Cinzel",serif;
+
   font-size: 12px;
+
   letter-spacing: 2px;
+
   text-align: center;
+
 }
 
 .attendee-list {
+
   display: flex;
+
   flex-wrap: wrap;
+
   justify-content: center;
+
   gap: 14px;
+
 }
 
 .attendee-list span {
+
   min-width: 120px;
+
   padding: 11px 18px;
 
   color: #62482f;
+
   text-align: center;
+
   font-size: 14px;
 
-  background: rgba(255,250,235,0.4);
-  border: 1px solid rgba(120,84,45,0.35);
+  background:
+    rgba(255,250,235,0.4);
+
+  border:
+    1px solid rgba(120,84,45,0.35);
 
   transition: .3s ease;
+
 }
 
 .attendee-list span:hover {
+
   color: #382817;
-  background: rgba(255,250,235,0.75);
+
+  background:
+    rgba(255,250,235,0.75);
+
   transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(100,70,35,0.15);
+
+  box-shadow:
+    0 5px 15px rgba(100,70,35,0.15);
+
 }
 
 /* =========================
@@ -919,38 +1302,63 @@ body::before {
 ========================= */
 
 .storybook-ending {
+
   position: relative;
+
   z-index: 1;
+
   padding: 35px 15px 10px;
+
   text-align: center;
+
 }
 
 .ending-ornament {
+
   color: #99744a;
+
   font-size: 17px;
+
   letter-spacing: 7px;
+
 }
 
 .ending-quote {
+
   margin: 28px 0;
+
   color: #61472f;
+
   font-family: "Cinzel",serif;
+
   font-size: 14px;
+
   font-style: italic;
+
   letter-spacing: 1px;
+
   line-height: 2.4;
+
 }
 
 .ending-quote span {
+
   display: block;
+
 }
 
 .ending-signature {
+
   margin-top: 35px;
+
   color: #99744a;
+
   font-family: "Cinzel",serif;
+
   font-size: 11px;
+
   letter-spacing: 4px;
+
 }
 
 /* =========================
@@ -958,95 +1366,143 @@ body::before {
 ========================= */
 
 img {
+
   -webkit-user-drag: none;
+
   user-select: none;
+
 }
 
 /* =========================
-   原本照片放大燈箱
+   原版照片放大燈箱
 ========================= */
 
 .hero-photo img,
 .photo-grid img {
+
   cursor: zoom-in;
+
 }
 
 .photo-lightbox {
 
   position: fixed;
+
   inset: 0;
+
   z-index: 9999;
 
   display: none;
+
   visibility: hidden;
+
   pointer-events: none;
 
   align-items: center;
   justify-content: center;
 
-  background: rgba(3,7,15,0.96);
+  background:
+    rgba(3,7,15,0.96);
 
   backdrop-filter: none;
+
   -webkit-backdrop-filter: none;
 
 }
 
 .photo-lightbox.active {
+
   display: flex;
+
   visibility: visible;
+
   pointer-events: auto;
+
 }
 
 .photo-lightbox img {
+
   max-width: 85vw;
+
   max-height: 80vh;
+
   width: auto;
+
   height: auto;
+
   object-fit: contain;
+
   pointer-events: none;
-  border: 2px solid #b8945c;
-  box-shadow: 0 0 35px rgba(184,148,92,0.18);
+
+  border:
+    2px solid #b8945c;
+
+  box-shadow:
+    0 0 35px rgba(184,148,92,0.18);
+
 }
 
 .lightbox-close,
 .lightbox-prev,
 .lightbox-next {
+
   position: absolute;
+
   border: none;
+
   color: #d8c39a;
+
   cursor: pointer;
+
   touch-action: manipulation;
+
 }
 
 .lightbox-close {
+
   top: 15px;
   right: 15px;
+
   z-index: 10001;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
   width: 50px;
   height: 50px;
+
   padding: 0;
 
-  background: rgba(16,27,46,0.8);
+  background:
+    rgba(16,27,46,0.8);
+
   border-radius: 50%;
 
   color: #e9d9b9;
+
   font-size: 36px;
+
 }
 
 .lightbox-prev,
 .lightbox-next {
+
   top: 50%;
+
   z-index: 10000;
+
   width: 48px;
   height: 55px;
-  background: rgba(16,27,46,0.55);
+
+  background:
+    rgba(16,27,46,0.55);
+
   font-size: 36px;
+
   transform: translateY(-50%);
+
 }
 
 .lightbox-prev {
@@ -1060,29 +1516,44 @@ img {
 .lightbox-close:hover,
 .lightbox-prev:hover,
 .lightbox-next:hover {
+
   color: white;
-  background: rgba(38,54,80,0.9);
+
+  background:
+    rgba(38,54,80,0.9);
+
 }
 
 .lightbox-counter {
+
   position: absolute;
+
   bottom: 25px;
+
   color: #c4a46d;
+
   font-family: "Cinzel",serif;
+
   font-size: 13px;
+
   letter-spacing: 3px;
+
   pointer-events: none;
+
 }
 
 /* =========================
-   平板版
-   保留原本故事書寬度
+   手機版統一導覽
+
+   只有760px以下採用頂部導覽
 ========================= */
 
-@media (max-width:1000px) {
+@media (max-width:760px) {
 
   .page {
+
     flex-direction: column;
+
   }
 
   .sidebar {
@@ -1090,9 +1561,11 @@ img {
     position: relative;
 
     flex: none;
+
     width: 100%;
 
     min-height: auto;
+
     max-height: none;
 
     overflow-y: visible;
@@ -1100,21 +1573,28 @@ img {
     padding: 24px 20px 20px;
 
     border-right: none;
-    border-bottom: 1px solid var(--gold-dim);
+
+    border-bottom:
+      1px solid var(--gold-dim);
 
   }
 
   .logo-link {
+
     margin-bottom: 20px;
+
   }
 
   .logo {
+
     width: 100px;
+
   }
 
   .navigation {
 
     grid-template-columns:
+
       repeat(2,minmax(0,1fr));
 
   }
@@ -1124,9 +1604,11 @@ img {
     min-height: 47px;
 
     font-size: 12px;
+
     letter-spacing: 1.2px;
 
     justify-content: center;
+
     text-align: center;
 
     padding: 10px 17px;
@@ -1134,223 +1616,353 @@ img {
   }
 
   .navigation a:nth-child(odd) {
-    border-right: 1px solid var(--gold-dim);
+
+    border-right:
+      1px solid var(--gold-dim);
+
   }
 
   .navigation a::after {
+
     display: none;
+
   }
 
   .navigation a:last-child {
+
     grid-column: 1 / -1;
+
     border-right: none;
+
   }
+
+  /* 手機故事書滿寬排列 */
 
   .content {
+
     width: 100%;
-    padding: 40px 24px;
-  }
 
-  .storybook-cover {
-    min-height: 520px;
-    padding: 85px 35px;
-  }
+    min-height: auto;
 
-  .storybook-pages {
-    padding: 65px 40px 75px;
-  }
+    padding: 25px 12px;
 
-  .photo-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-
-  .attendee-list {
-    justify-content: center;
   }
 
 }
 
 /* =========================
-   Instagram 單欄影片
+   平板故事書內頁
+
+   保留側邊導覽
+   僅調整書本內部尺寸
+========================= */
+
+@media (max-width:1000px) {
+
+  .storybook-cover {
+
+    min-height: 520px;
+
+    padding: 85px 35px;
+
+  }
+
+  .storybook-pages {
+
+    padding: 65px 40px 75px;
+
+  }
+
+  .photo-grid {
+
+    grid-template-columns:
+
+      repeat(2,minmax(0,1fr));
+
+  }
+
+  .attendee-list {
+
+    justify-content: center;
+
+  }
+
+}
+
+/* =========================
+   Instagram 影片單欄排列
 ========================= */
 
 @media (max-width:1100px) {
 
   .video-grid {
-    grid-template-columns: minmax(0,1fr);
+
+    grid-template-columns:
+      minmax(0,1fr);
+
   }
 
   .video-card {
+
     width: 100%;
+
     max-width: 440px;
+
     margin: 0 auto;
+
   }
 
 }
 
 /* =========================
-   手機版故事書
-   保留原本設計
+   手機故事書原始版面
 ========================= */
 
 @media (max-width:600px) {
 
   .content {
+
     padding: 25px 12px;
+
   }
 
   .storybook-cover {
+
     min-height: 450px;
+
     padding: 80px 30px;
+
   }
 
   .storybook-cover::before {
+
     inset: 12px;
+
   }
 
   .storybook-cover::after {
+
     inset: 18px;
+
   }
 
   .storybook-cover h1 {
+
     font-size: 29px;
+
     letter-spacing: 1px;
+
   }
 
   .small-title {
+
     font-size: 10px;
+
     letter-spacing: 3px;
+
   }
 
   .edition-label {
+
     font-size: 11px;
+
     letter-spacing: 2px;
+
   }
 
   .gathering-subtitle {
+
     font-size: 11px;
+
     letter-spacing: 2px;
+
   }
 
   .cover-quote {
+
     margin-top: 45px;
+
     font-size: 11px;
+
   }
 
   .storybook-pages {
+
     padding: 55px 25px 65px;
+
   }
 
   .storybook-pages::before {
+
     inset: 12px;
+
   }
 
   .story-text {
+
     font-size: 13px;
+
     line-height: 2.5;
+
     letter-spacing: 1px;
+
   }
 
   .storybook-pages h2 {
+
     font-size: 23px;
+
     letter-spacing: 2px;
+
   }
 
   .chapter-label {
+
     font-size: 10px;
+
     letter-spacing: 2px;
+
   }
 
   .hero-section {
+
     margin-bottom: 75px;
+
   }
 
   .videos-section {
+
     margin-bottom: 80px;
+
   }
 
   .videos-intro {
+
     font-size: 12px;
+
     margin-bottom: 30px;
+
   }
 
   .video-card {
+
     padding: 15px 10px 20px;
+
   }
 
   .video-placeholder {
+
     min-height: 350px;
+
   }
 
   .video-heading {
+
     min-height: auto;
+
   }
 
   .memories-section {
+
     margin-bottom: 80px;
+
   }
 
   .photo-grid {
+
     gap: 10px;
+
   }
 
   .memory-photo {
+
     padding: 4px;
+
   }
 
   .chronicle-section {
+
     margin-bottom: 80px;
+
   }
 
   .chronicle-entry {
+
     gap: 15px;
+
     padding: 18px 5px;
+
   }
 
   .chronicle-number {
+
     flex-basis: 42px;
+
     width: 42px;
     height: 42px;
+
     font-size: 16px;
+
   }
 
   .chronicle-text h3 {
+
     font-size: 14px;
+
   }
 
   .attendees-box {
+
     padding: 35px 15px;
+
   }
 
   .attendees-box h2 {
+
     font-size: 23px;
+
   }
 
   .attendee-list {
+
     gap: 9px;
+
   }
 
   .attendee-list span {
+
     min-width: 0;
+
     padding: 9px 12px;
+
     font-size: 12px;
+
   }
 
   .ending-quote {
+
     font-size: 11px;
+
     line-height: 2.2;
+
   }
 
   /* 手機照片燈箱 */
 
   .photo-lightbox img {
+
     max-width: 94vw;
+
     max-height: 70vh;
+
   }
 
   .lightbox-close {
+
     top: 12px;
+
     right: 12px;
+
   }
 
   .lightbox-prev,
@@ -1363,13 +1975,18 @@ img {
     height: 45px;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
     transform: none;
 
-    background: rgba(16,27,46,0.75);
-    border: 1px solid rgba(184,148,92,0.35);
+    background:
+      rgba(16,27,46,0.75);
+
+    border:
+      1px solid rgba(184,148,92,0.35);
+
     border-radius: 50%;
 
     font-size: 28px;
@@ -1377,28 +1994,37 @@ img {
   }
 
   .lightbox-prev {
+
     left: 20px;
+
   }
 
   .lightbox-next {
+
     right: 20px;
+
   }
 
   .lightbox-counter {
+
     bottom: 48px;
+
   }
 
 }
 
 /* =========================
-   小型手機導覽
+   小型手機
 ========================= */
 
 @media (max-width:360px) {
 
   .navigation a {
+
     font-size: 11px;
+
     letter-spacing: 0.8px;
+
   }
 
 }
@@ -1410,7 +2036,9 @@ img {
 @media (prefers-reduced-motion:reduce) {
 
   *,
+
   *::before,
+
   *::after {
 
     scroll-behavior: auto;
